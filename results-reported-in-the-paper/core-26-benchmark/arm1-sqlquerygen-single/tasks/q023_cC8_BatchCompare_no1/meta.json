@@ -1,0 +1,26 @@
+{
+ "id": 67,
+ "group": "C",
+ "category": "C8_BatchCompare",
+ "question": "Compare the boiling points of benzene; toluene and o-xylene.",
+ "seq": 23,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 4.76,
+ "answer": "SELECT m.id, m.smiles, d.bp FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.mol @> 'c1ccccc1'::qmol AND (m.mol @> 'Cc1ccccc1'::qmol OR m.mol @> 'c1ccc(C)cc1C'::qmol) AND (substruct_count(m.mol, 'c1ccccc1', true) = 1) AND (mol_numheavyatoms(m.mol) BETWEEN 6 AND 8)",
+ "reasoning": "",
+ "returned_ids": [
+  28788754,
+  110902083
+ ],
+ "n_returned": 2,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.bp FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.mol @> 'c1ccccc1'::qmol AND (m.mol @> 'Cc1ccccc1'::qmol OR m.mol @> 'c1ccc(C)cc1C'::qmol) AND (substruct_count(m.mol, 'c1ccccc1', true) = 1) AND (mol_numheavyatoms(m.mol) BETWEEN 6 AND 8)",
+  "rowcount": 2,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

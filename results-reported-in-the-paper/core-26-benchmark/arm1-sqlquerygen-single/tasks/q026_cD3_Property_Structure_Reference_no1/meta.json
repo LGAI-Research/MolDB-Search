@@ -1,0 +1,23 @@
+{
+ "id": 143,
+ "group": "D",
+ "category": "D3_Property_Structure_Reference",
+ "question": "Find substances with a melting point higher than that of morphine that contain a hydroxyl group.",
+ "seq": 26,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 4.69,
+ "answer": "SELECT m.id, m.smiles, d.mp\nFROM molecules m\nJOIN molecule_properties_dense d ON m.id = d.molecule_id\nWHERE d.mp > (SELECT mp FROM molecule_properties_dense WHERE molecule_id = (SELECT id FROM molecules WHERE smiles = 'CN1CCC2C(C1)C3C4C2CC5=C3C(=C(C=C4)O)C(=O)C5(C)O'))\nAND m.mol @> '[#8;H1,H2]'::qmol",
+ "reasoning": "",
+ "returned_ids": [],
+ "n_returned": 0,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.mp\nFROM molecules m\nJOIN molecule_properties_dense d ON m.id = d.molecule_id\nWHERE d.mp > (SELECT mp FROM molecule_properties_dense WHERE molecule_id = (SELECT id FROM molecules WHERE smiles = 'CN1CCC2C(C1)C3C4C2CC5=C3C(=C(C=C4)O)C(=O)C5(C)O'))\nAND m.mol @> '[#8;H1,H2]'::qmol",
+  "rowcount": 0,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

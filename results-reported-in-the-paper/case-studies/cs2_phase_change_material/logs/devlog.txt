@@ -1,0 +1,599 @@
+========================================================================
+DEVELOPER TRACE - raw LLM input  |  agent  |  2026-11-15 13:15:31
+========================================================================
+model call: pipe(text=self.messages, generate_kwargs=...)
+Chat arguments (all of them; None means the value resolved from config/pipe):
+  - generation : max_new_tokens=2048, temperature=0.0
+  - loop       : max_steps=12, max_corrections=5, verbose=False
+  - checks     : ground_check=True, ground_retry=False
+  - output     : append_result_list=True, result_format='random', inject_smiles=True
+  - input      : max_smiles_rows=20
+  - logging    : reasoning=always on (the model writes a thought next to its action JSON), cot=True (upfront plan-then-act turn, opt-in experiment)
+  - model/tools: model_name='gemma-4-31B-it', specs=11, system_base=<default>
+messages: 15 (1 system prompt excluded, 14 recorded below; nothing truncated)
+
+config file: <repo>/config/agent_config.yaml
+config values (agent_config.yaml, the ones actually in use):
+  - model.cuda_devices        : [0, 1]
+  - model.prediction_model    : EXAONE Discovery UMD v2.1  (resolved for agent)
+  - search.max_results        : 100000
+  - scale.mode                : 'auto'  -> active profile: bounded (auto: ~110,474,728 rows vs threshold 1,000,000)
+  - llm_input.max_smiles_rows : 20
+  - answer.inject_smiles      : True
+  - answer.applied_conditions : True
+  - answer.result_list_format : random
+
+────────────────────────────────────────────────────────────────────────
+[1] role=user  (393 chars)  ⏱ 0m  0s
+────────────────────────────────────────────────────────────────────────
+We need a phase change material for solar hot-water thermal storage. Among long-chain paraffins, fatty acids, and alcohols, find compounds melting between 40 and 80 °C with a latent heat of fusion of at least 150 kJ/kg and a low vapour pressure. High thermal conductivity, chemical stability, non-toxicity, non-flammability and freedom from supercooling or phase separation would be desirable.
+
+────────────────────────────────────────────────────────────────────────
+[2] role=assistant  (2667 chars)  ⏱ 0m 29s (+29s)
+────────────────────────────────────────────────────────────────────────
+To find a suitable phase change material (PCM) for solar hot-water thermal storage, I will follow this plan:
+
+1.  **Analyze Requirements and Constraints**:
+    *   **Chemical Classes**: Long-chain paraffins, fatty acids, and alcohols.
+    *   **Melting Point**: Between 40 °C and 80 °C.
+    *   **Latent Heat of Fusion**: At least 150 kJ/kg.
+    *   **Vapor Pressure**: "Low" (qualitative). I will need to define a threshold for this (e.g., $\le 10^{-2}$ atm or lower depending on the candidates) to ensure stability and minimize leakage.
+    *   **Desirable Properties**: Thermal conductivity, stability, non-toxicity, non-flammability, and lack of supercooling. Since these are not all available as database columns, I will prioritize the hard constraints first and then use available properties (like molecular weight or functional groups) to screen for stability and safety.
+
+2.  **Handle Derived Properties**:
+    *   The database stores the **Entropy of Fusion** ($\Delta S_{fus}$) in J/(K·mol) and **Melting Point** ($T_m$) in °C.
+    *   The **Latent Heat of Fusion** ($\Delta H_{fus}$) in J/mol can be computed as $\Delta H_{fus} = T_m(\text{in K}) \times \Delta S_{fus}$.
+    *   To convert this to kJ/kg (the requested unit), I will use the formula: $\text{Latent Heat (kJ/kg)} = \frac{T_m(\text{K}) \times \Delta S_{fus}(\text{J/mol})}{MW(\text{g/mol}) \times 1000} \times 1000 = \frac{T_m(\text{K}) \times \Delta S_{fus}}{MW}$.
+    *   I will use `derive_property_condition` to verify the exact formula for "latent heat of fusion $\ge 150$ kJ/kg".
+
+3.  **Execution Strategy**:
+    *   **Step 1**: Use `build_substructure_query` with `mode="compound_class"` to get the structural filters for "long_chain" (paraffins), "fatty acid", and "fatty alcohol".
+    *   **Step 2**: Perform a `search_molecules` call combining:
+        *   The structural filters (using `or_tag` to include any of the three classes).
+        *   The melting point range (40–80 °C).
+        *   The derived formula for latent heat of fusion ($\ge 150$ kJ/kg).
+        *   A threshold for "low vapor pressure" (e.g., $vp \le 10^{-3}$ atm).
+    *   **Step 3**: If the result set is too large, I will refine the vapor pressure or look for molecules with lower flammability (e.g., higher molecular weight or specific functional groups). If the result set is empty, I will relax the vapor pressure or latent heat thresholds slightly.
+
+4.  **Final Selection**:
+    *   I will present the candidates in a table, highlighting their predicted melting points, latent heats, and vapor pressures.
+    *   I will note that all values are AI-predicted and provide the conditions table as required.
+
+────────────────────────────────────────────────────────────────────────
+[3] role=user  (390 chars)  ⏱ 0m 29s (+0s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "plan_received": true,
+  "_directive": "Good — that was your upfront plan, recorded. Do not repeat or restate it. Now begin executing it: output your first action as the single JSON described in the tool-use rules above ({\"tool_use\": {...}} or {\"clarify\": {...}}). If, having planned it out, no tool is actually needed for this question, give the final answer now instead."
+}
+
+────────────────────────────────────────────────────────────────────────
+[4] role=assistant  (429 chars)  ⏱ 0m 34s (+5s)
+────────────────────────────────────────────────────────────────────────
+{
+  "thought": "I need to obtain the structural filters for the three requested compound classes: long-chain paraffins, fatty acids, and fatty alcohols. I will use build_substructure_query with mode='compound_class' to get the validated structure_filters for these categories.",
+  "tool_use": {
+    "name": "build_substructure_query",
+    "input": {
+      "compound_classes": [
+        "long_chain",
+        "fatty acid",
+        "fatty alcohol"
+      ],
+      "mode": "compound_class"
+    }
+  }
+}
+
+────────────────────────────────────────────────────────────────────────
+[5] role=user  (1242 chars)  ⏱ 0m 34s (+0s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "status": "ok",
+  "classes": [
+    "long_chain",
+    "fatty_acid",
+    "fatty_alcohol"
+  ],
+  "min_chain": 8,
+  "structure_filters": [
+    {
+      "smarts": "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]",
+      "or_tag": "cls"
+    },
+    {
+      "smarts": "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1]",
+      "or_tag": "cls"
+    },
+    {
+      "smarts": "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H]",
+      "or_tag": "cls"
+    }
+  ],
+  "description": "long-chain (aliphatic chain of n or more carbons): an unbranched, non-ring run of 8 or more sp3 carbons | fatty acid (long-chain carboxylic acid): a -COOH at the end of a chain of 8 or more carbons (the acid carbon counts) | fatty alcohol (long-chain primary alcohol): a primary -CH2-OH at the end of a chain of 8 or more carbons",
+  "note": "Put these structure_filters into search_molecules as-is (they are already validated). The chain length is a LOWER bound, so a longer chain still matches min_chain=8 (a C30 n-alkane matches min_chain=8). The classes are OR-ed together (same or_tag), so a molecule matching any one of them qualifies."
+}
+
+────────────────────────────────────────────────────────────────────────
+[6] role=assistant  (674 chars)  ⏱ 0m 42s (+9s)
+────────────────────────────────────────────────────────────────────────
+{"thought": "I need to determine the formula for the latent heat of fusion in kJ/kg using the available properties. The database provides melting point (mp in °C), entropy of fusion (sle in J/(K·mol)), and molecular weight (mw in g/mol). The latent heat of fusion is $\Delta H_{fus} = T_m(K) \times \Delta S_{fus}$. To get kJ/kg: $\Delta H_{fus} (\text{kJ/kg}) = (T_m(K) \times \text{sle}) / (\text{mw} \times 1000) \times 1000 = (T_m(K) \times \text{sle}) / \text{mw}$. I will use derive_property_condition to get the exact expression for the filter.", "tool_use": {"name": "derive_property_condition", "input": {"quantity": "latent heat of fusion of at least 150 kJ/kg"}}}
+
+────────────────────────────────────────────────────────────────────────
+[7] role=user  (328 chars)  ⏱ 0m 42s (+0s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "error": "malformed_tool_call",
+  "_directive": "The previous output intended a tool-call/clarify JSON but could not be parsed due to a format error (missing brackets, etc.). Output only ONE valid JSON again, with no explanation — e.g. {\"tool_use\": {\"name\": \"...\", \"input\": {...}}} or {\"clarify\": {...}}."
+}
+
+────────────────────────────────────────────────────────────────────────
+[8] role=assistant  (674 chars)  ⏱ 0m 51s (+9s)
+────────────────────────────────────────────────────────────────────────
+{"thought": "I need to determine the formula for the latent heat of fusion in kJ/kg using the available properties. The database provides melting point (mp in °C), entropy of fusion (sle in J/(K·mol)), and molecular weight (mw in g/mol). The latent heat of fusion is $\Delta H_{fus} = T_m(K) \times \Delta S_{fus}$. To get kJ/kg: $\Delta H_{fus} (\text{kJ/kg}) = (T_m(K) \times \text{sle}) / (\text{mw} \times 1000) \times 1000 = (T_m(K) \times \text{sle}) / \text{mw}$. I will use derive_property_condition to get the exact expression for the filter.", "tool_use": {"name": "derive_property_condition", "input": {"quantity": "latent heat of fusion of at least 150 kJ/kg"}}}
+
+────────────────────────────────────────────────────────────────────────
+[9] role=user  (328 chars)  ⏱ 0m 51s (+0s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "error": "malformed_tool_call",
+  "_directive": "The previous output intended a tool-call/clarify JSON but could not be parsed due to a format error (missing brackets, etc.). Output only ONE valid JSON again, with no explanation — e.g. {\"tool_use\": {\"name\": \"...\", \"input\": {...}}} or {\"clarify\": {...}}."
+}
+
+────────────────────────────────────────────────────────────────────────
+[10] role=assistant  (277 chars)  ⏱ 0m 54s (+3s)
+────────────────────────────────────────────────────────────────────────
+{
+  "thought": "I will use derive_property_condition to find the formula for latent heat of fusion >= 150 kJ/kg using the available properties (mp, sle, mw).",
+  "tool_use": {
+    "name": "derive_property_condition",
+    "input": {
+      "quantity": "latent heat of fusion of at least 150 kJ/kg"
+    }
+  }
+}
+
+────────────────────────────────────────────────────────────────────────
+[11] role=user  (2274 chars)  ⏱ 1m 15s (+20s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "status": "ok",
+  "quantity": "latent heat of fusion of at least 150 kJ/kg",
+  "work": "Step 1. The latent heat of fusion ($\\Delta H_{fus}$) is the energy required to change a substance from solid to liquid at constant temperature and pressure. It can be calculated using the entropy of fusion ($\\Delta S_{fus}$) and the melting point ($T_{mp}$):\n$\\Delta H_{fus} = T_{mp} \\times \\Delta S_{fus}$\n\nStep 2.\n- $T_{mp}$: `mp` (Melting Point)\n- $\\Delta S_{fus}$: `sle` (Entropy of Fusion)\n\nStep 3.\nThe user requests a latent heat of fusion of at least 150 kJ/kg.\nThe calculated $\\Delta H_{fus}$ from the table is:\n$(mp + 273.15) \\times sle$\nUnits: $K \\times J/(K \\cdot mol) = J/mol$.\n\nTo convert $J/mol$ to $kJ/kg$:\n$\\text{Value in } kJ/kg = \\frac{(mp + 273.15) \\times sle}{mw \\times 1000}$\n(Since $mw$ is in $g/mol$, $mw \\times 1000$ is $mg/mol$, but we need $kg/mol$, so $mw/1000$ is $kg/mol$. Thus: $\\frac{J/mol}{(mw/1000) kg/mol} = \\frac{1000 \\times J}{mw \\times kg} = \\frac{kJ}{mw \\times kg}$ is incorrect. Correct conversion: $\\frac{J/mol}{mw \\text{ g/mol}} = \\frac{J}{mw \\text{ g}} = \\frac{1000 \\times J}{mw \\times 1000 \\text{ g}} = \\frac{kJ}{mw \\text{ kg}}$).\nWait, $1 \\text{ J/mol} \\div (mw \\text{ g/mol}) = \\frac{1}{mw} \\text{ J/g} = \\frac{1000}{mw \\times 1000} \\text{ kJ/kg} = \\frac{1}{mw} \\text{ kJ/kg}$.\n\nThe condition is:\n$\\frac{(mp + 273.15) \\times sle}{mw} \\ge 150$\n\nVerification of units for the left-hand side:\n$(K) \\times (J/(K \\cdot mol)) / (g/mol) = J/g = kJ/kg$.\n\nFINAL: ((mp + 273.15) * sle) / mw >= 150 [unit: kJ/kg]",
+  "final_line": "((mp + 273.15) * sle) / mw >= 150",
+  "impossible": false,
+  "formula": "((mp + 273.15) * sle) / mw",
+  "suggested_op": "ge",
+  "formula_unit": "kJ/kg",
+  "note": "'formula' is the left-hand side it derived. To use it, send that formula in property_filters as 'expr', with the threshold in 'value' and the unit the REQUEST used in 'unit' -- take the threshold from the request, not from the inequality above, and do not put a conversion factor in the formula: the harness derives what unit the raw columns produce and converts your threshold for you. Check the formula against the property table before you send it; it is a suggestion, not a verdict."
+}
+
+────────────────────────────────────────────────────────────────────────
+[12] role=assistant  (1300 chars)  ⏱ 1m 38s (+24s)
+────────────────────────────────────────────────────────────────────────
+{
+  "thought": "I have the structural filters for long-chain paraffins, fatty acids, and fatty alcohols, and the formula for latent heat of fusion. Now I will search for molecules that meet all the criteria: melting point between 40 and 80 °C, latent heat of fusion >= 150 kJ/kg, and low vapor pressure. For 'low vapor pressure', I will use a threshold of 1e-3 atm, which is typical for stable PCMs in this temperature range to prevent evaporation and leakage. I will combine the structural filters using the 'cls' or_tag.",
+  "tool_use": {
+    "name": "search_molecules",
+    "input": {
+      "property_filters": [
+        {
+          "property": "mp",
+          "op": "between",
+          "value": 40,
+          "value2": 80,
+          "unit": "C"
+        },
+        {
+          "expr": "((mp + 273.15) * sle) / mw",
+          "op": "ge",
+          "value": 150,
+          "unit": "kJ/kg"
+        },
+        {
+          "property": "vp",
+          "op": "le",
+          "value": 0.001,
+          "unit": "atm"
+        }
+      ],
+      "structure_filters": [
+        {
+          "smarts": "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]",
+          "or_tag": "cls"
+        },
+        {
+          "smarts": "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1]",
+          "or_tag": "cls"
+        },
+        {
+          "smarts": "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H]",
+          "or_tag": "cls"
+        }
+      ]
+    }
+  }
+}
+
+────────────────────────────────────────────────────────────────────────
+[13] role=user  (15934 chars)  ⏱ 2m 12s (+33s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "status": "ok",
+  "result_scope": "complete",
+  "rowcount": 62435,
+  "truncated": false,
+  "results": [
+    {
+      "id": 32724085,
+      "smiles": "CCCCCCCCC(=O)N(C)C(C)CC#N",
+      "((mp + 273.15) * sle) / mw": 156.48586723226404,
+      "mp": 40.00199,
+      "mp_std": null,
+      "vp": 6.6770035e-08,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 1,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 115566167,
+      "smiles": "CCCCCCCCC=CCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCCCCCC",
+      "((mp + 273.15) * sle) / mw": 161.97971743443887,
+      "mp": 40.002792,
+      "mp_std": null,
+      "vp": 5.623401e-17,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 30,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 101023577,
+      "smiles": "CCCCCCCCCCCCCCCCCCCCC(=O)OC[C@H](COC(=O)CCCCCCCCCCCCC(C)CC)OC(=O)CCCCCCCCCCCCCCC",
+      "((mp + 273.15) * sle) / mw": 182.90819371589208,
+      "mp": 40.003662,
+      "mp_std": null,
+      "vp": 8.531106e-17,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 26,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 1656796,
+      "smiles": "CCCCCCCCCCCCCCCCC(C)CCCCCCCCCCCC(C)CCCC",
+      "((mp + 273.15) * sle) / mw": 219.30495216679003,
+      "mp": 40.003777,
+      "mp_std": null,
+      "vp": 3.672328e-15,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 13,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 31348014,
+      "smiles": "CCCCCCCCCCCCCCCCCCC(=O)O[C@H](COC(=O)CCCCCCC)COC(=O)CCCCCCCCCCCCCCCCC(C)CC",
+      "((mp + 273.15) * sle) / mw": 162.2406877430716,
+      "mp": 40.003784,
+      "mp_std": null,
+      "vp": 1.40060625e-14,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 20,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 1484261,
+      "smiles": "CCCCCCCCCCCCCC(=O)O[C@H](COC(=O)CCCCCCCCCCC(C)C)COC(=O)CCCCCCCCC(C)C",
+      "((mp + 273.15) * sle) / mw": 165.42347181866555,
+      "mp": 40.004063,
+      "mp_std": null,
+      "vp": 7.5648e-15,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 10,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 19684269,
+      "smiles": "CC(C)CCCCCCCCCCCCCCCCC(=O)O[C@H](COC(=O)CCCCCCCCCCCCCC(C)C)COC(=O)CCCCCCCCCCCCC(C)C",
+      "((mp + 273.15) * sle) / mw": 191.2867089182153,
+      "mp": 40.005165,
+      "mp_std": null,
+      "vp": 3.096629e-17,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 20,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 95532504,
+      "smiles": "CCCCCCCCCCCCCCCCCCCC(=O)O[C@@H](COC(=O)CCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCC(C)C",
+      "((mp + 273.15) * sle) / mw": 189.03072277801184,
+      "mp": 40.005543,
+      "mp_std": null,
+      "vp": 6.0299296e-17,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 24,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 67484050,
+      "smiles": "CCCCCCCCCCCCCCCCCC(=O)OC(CCCCC)OC(=O)CCCCCCCCCCCCCCCCC",
+      "((mp + 273.15) * sle) / mw": 166.23557203638845,
+      "mp": 40.005596,
+      "mp_std": null,
+      "vp": 1.2656763e-13,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 20,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 88551238,
+      "smiles": "CCCCCCCCCCCCOCC=CCO",
+      "((mp + 273.15) * sle) / mw": 166.79149074310854,
+      "mp": 40.00563,
+      "mp_std": null,
+      "vp": 9.10611e-09,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 5,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 107454497,
+      "smiles": "CCCCCCCCCCCCCCCCCCc1ccccn1",
+      "((mp + 273.15) * sle) / mw": 175.13578119857615,
+      "mp": 40.006397,
+      "mp_std": null,
+      "vp": 2.8671962e-10,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 11,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 57078806,
+      "smiles": "CCCCCCCCC(=O)CCC=CCCCCC(=O)O",
+      "((mp + 273.15) * sle) / mw": 154.89919485961337,
+      "mp": 40.00651,
+      "mp_std": null,
+      "vp": 6.236376e-10,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 1,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 13690343,
+      "smiles": "CCCCCCCCCCCCCCCCCCCC(=O)OC[C@@H](COC(=O)CCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCC",
+      "((mp + 273.15) * sle) / mw": 188.3811573895185,
+      "mp": 40.006588,
+      "mp_std": null,
+      "vp": 1.2397382e-16,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 29,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 1519619,
+      "smiles": "CCCCCCCCC=CCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCC",
+      "((mp + 273.15) * sle) / mw": 151.6342417215215,
+      "mp": 40.006844,
+      "mp_std": null,
+      "vp": 6.8222943e-15,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 20,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 110023320,
+      "smiles": "CCCCCCCCCCCCCCCCCCC(=O)OC[C@H](COC(=O)CCCCCCCCCCCCCCC(C)C)OC(=O)CCCCCCCCCC(C)C",
+      "((mp + 273.15) * sle) / mw": 172.31164909057196,
+      "mp": 40.00697,
+      "mp_std": null,
+      "vp": 1.3294876e-15,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 20,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 29647595,
+      "smiles": "CC#CCCCCCCCCC(C)=O",
+      "((mp + 273.15) * sle) / mw": 183.44771825764303,
+      "mp": 40.008087,
+      "mp_std": null,
+      "vp": 2.9532248e-06,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 1,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 1040929,
+      "smiles": "CCC(C)CCCCCCCCCCCCCCCCCCCCC(=O)O[C@@H](COC(=O)CCCCCCCCCCCCCCC(C)C)COC(=O)CCCCCCCCCCCCC(C)C",
+      "((mp + 273.15) * sle) / mw": 183.33812993094844,
+      "mp": 40.008904,
+      "mp_std": null,
+      "vp": 5.3817554e-18,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 25,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 100739946,
+      "smiles": "CCCCCCCCCCCCCCCCC(=O)OC[C@H](COC(=O)CCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCC(C)C",
+      "((mp + 273.15) * sle) / mw": 172.53725056347147,
+      "mp": 40.009315,
+      "mp_std": null,
+      "vp": 4.842836e-15,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 20,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 92161765,
+      "smiles": "CCCCCCC=CCCCCCCCCCC(=O)OC(COC(=O)CCCCCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCCCCCCCCCC",
+      "((mp + 273.15) * sle) / mw": 153.76875063452687,
+      "mp": 40.009766,
+      "mp_std": null,
+      "vp": 9.563205e-17,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 30,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    },
+    {
+      "id": 30822846,
+      "smiles": "CCCCCC(CC)CCCCCCCCCCCC#N",
+      "((mp + 273.15) * sle) / mw": 176.77659218846318,
+      "mp": 40.010098,
+      "mp_std": null,
+      "vp": 2.251289e-09,
+      "vp_std": null,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] count": 4,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] count": 0,
+      "[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H] count": 0
+    }
+  ],
+  "units": {
+    "mp": "°C",
+    "vp": "atm"
+  },
+  "notes": [
+    "Formula condition: ((mp + 273.15) * sle) / mw -- each column enters in the unit it is stored in (mp in C, sle in J/(K*mol), mw in g/mol). The harness did the unit work for you: the condition was applied as 150.0 J/g, and the computed value shown for each molecule is in J/g too, so you can quote it in your answer as it stands. Do NOT put unit conversions into the formula -- give the raw columns and state the threshold in the unit the request used.",
+    "OR condition (at least one of 3, tag 'cls') — the SMARTS bucket was moved out of SQL and is judged in RDKit after the other conditions narrow the candidates (avoids the BitmapOr plan collapse)",
+    "The match count for the requested structure conditions (include/exclude/OR) is shown as a '... count' column in each result. Exclude conditions should be 0 (filter verification), and OR conditions show which side matched.",
+    "The structure condition(s) are common in this database, so they were moved out of SQL and are judged in RDKit instead; the property conditions drive the scan. This avoids the plan collapse where a substructure index co-exists with property filters and no batch completes. Results are identical either way.",
+    "Result value units: mp=°C (converted to the user's question units for display; _std in the same units)"
+  ],
+  "warnings": [
+    "[formula] a computed expression cannot use an index, so it is faster when combined with other selective conditions.",
+    "[unrequested condition] This search puts a condition on mp, mw, sle but the user's request does not mention it. mp here is bounded on BOTH ends, so it imposes a maximum and a minimum at once. Check that both ends were intended: a bound added only to tidy the result is still a condition the user did not ask for. mw here is a LOWER bound - it removes molecules below the value, not above it. A lower bound cannot impose a maximum. sle here is a LOWER bound - it removes molecules below the value, not above it. A lower bound cannot impose a maximum. Decide which of these it is and act accordingly: (a) it stands in for a requirement these tools cannot express - keep it, and in your answer name what was asked, name what you applied instead, and state plainly that the two are not equivalent; (b) it is not standing in for anything the user asked for - drop it, do not narrow the search beyond the request. Either way, do NOT present it as the requested condition itself: it is not, and your answer must leave the user able to see the difference."
+  ],
+  "caveat": "All property values are predictions from an AI model (EXAONE Discovery UMD v2.1). *_std is the prediction uncertainty; the more a value is an outlier in the distribution, the lower its reliability may be.",
+  "sql": "SELECT m.id, m.smiles, ((((d.\"mp\" + 273.15) * d.\"sle\") / NULLIF(d.\"mw\", 0))) AS \"((mp + 273.15) * sle) / mw\", d.\"mp\" AS mp, d.\"mp_std\" AS mp_std, d.\"vp\" AS vp, d.\"vp_std\" AS vp_std\nFROM molecule_properties_dense d JOIN molecules m ON m.id = d.molecule_id\nWHERE d.\"mp\" BETWEEN %s AND %s AND ((((d.\"mp\" + 273.15) * d.\"sle\") / NULLIF(d.\"mw\", 0))) >= %s AND d.\"vp\" <= %s",
+  "shown_to_you": 20,
+  "total_found": 62435,
+  "_results_note": "62435 substances match the conditions in total, and the first 20 of them - in the order the result came back - are passed here in detail as a preview (SMILES included). The remaining 62415 were not passed to you. When answering, state the total first in the form 'Found 62435 in total, and summarizing 20 of them...', and cover only the 20 received here in the detailed summary/table (do not guess or fill unreceived molecules with placeholders)."
+}
+
+────────────────────────────────────────────────────────────────────────
+[14] role=assistant  (3096 chars)  ⏱ 3m 13s (+62s)
+────────────────────────────────────────────────────────────────────────
+Found 62,435 molecules in total that match the specified criteria, and summarizing 20 of them below. 
+
+The search focused on long-chain paraffins, fatty acids, and fatty alcohols with melting points between 40 and 80 °C, a predicted latent heat of fusion of at least 150 kJ/kg, and a low vapor pressure ($\le 10^{-3}$ atm). 
+
+Many of the results are complex esters or derivatives (e.g., glycerides) that match the "long-chain" structural pattern. For a solar hot-water system, simple linear alkanes (paraffins) or pure fatty acids are typically preferred for their stability and predictable phase behavior. Among the previewed results, ID 1656796 is a long-chain paraffin with a high latent heat of fusion ($\approx 219$ kJ/kg).
+
+Please note that all property values are predictions from an AI model (EXAONE Discovery UMD v2.1).
+
+| ID | Melting Point (°C) | Latent Heat of Fusion (kJ/kg) | Vapor Pressure (atm) |
+| :--- | :--- | :--- | :--- |
+| 32724085 | 40.00 | 156.49 | $6.68 \times 10^{-8}$ |
+| 115566167 | 40.00 | 161.98 | $5.62 \times 10^{-17}$ |
+| 101023577 | 40.00 | 182.91 | $8.53 \times 10^{-17}$ |
+| 1656796 | 40.00 | 219.30 | $3.67 \times 10^{-15}$ |
+| 31348014 | 40.00 | 162.24 | $1.40 \times 10^{-14}$ |
+| 1484261 | 40.00 | 165.42 | $7.56 \times 10^{-15}$ |
+| 19684269 | 40.00 | 191.29 | $3.10 \times 10^{-17}$ |
+| 95532504 | 40.00 | 189.03 | $6.03 \times 10^{-17}$ |
+| 67484050 | 40.00 | 166.24 | $1.27 \times 10^{-13}$ |
+| 88551238 | 40.01 | 166.79 | $9.11 \times 10^{-9}$ |
+| 107454497 | 40.01 | 175.14 | $2.87 \times 10^{-10}$ |
+| 57078806 | 40.01 | 154.90 | $6.24 \times 10^{-10}$ |
+| 13690343 | 40.01 | 188.38 | $1.24 \times 10^{-16}$ |
+| 1519619 | 40.01 | 151.63 | $6.82 \times 10^{-15}$ |
+| 110023320 | 40.01 | 172.31 | $1.33 \times 10^{-15}$ |
+| 29647595 | 40.01 | 183.45 | $2.95 \times 10^{-6}$ |
+| 1040929 | 40.01 | 183.34 | $5.38 \times 10^{-18}$ |
+| 100739946 | 40.01 | 172.54 | $4.84 \times 10^{-15}$ |
+| 92161765 | 40.01 | 153.77 | $9.56 \times 10^{-17}$ |
+| 30822846 | 40.01 | 176.78 | $2.25 \times 10^{-9}$ |
+
+### Conditions
+| label | requested condition | applied condition | basis |
+| :--- | :--- | :--- | :--- |
+| (as stated) | melting between 40 and 80 °C | mp between 40 and 80 °C | - |
+| (as stated) | latent heat of fusion $\ge 150$ kJ/kg | ((mp + 273.15) * sle) / mw $\ge 150$ | Derived from $T_m \times \Delta S_{fus} / MW$ |
+| (reinterpreted) | low vapour pressure | vp $\le 0.001$ atm | Threshold chosen to ensure stability and minimize leakage in thermal storage |
+| (as stated) | long-chain paraffins, fatty acids, and alcohols | structural filters for long_chain, fatty_acid, fatty_alcohol | - |
+| (dropped) | high thermal conductivity | - | Not available as a property in this database |
+| (dropped) | chemical stability | - | Not available as a property in this database |
+| (dropped) | non-toxicity | - | Not available as a property in this database |
+| (dropped) | non-flammability | - | Not available as a property in this database |
+| (dropped) | freedom from supercooling or phase separation | - | Not available as a property in this database |
+
+────────────────────────────────────────────────────────────────────────
+[14*] role=harness  (5626 chars)  <- harness-revised (virtual role; not in messages · what the user/history sees · 20 SMILES injected)
+────────────────────────────────────────────────────────────────────────
+Found 62,435 molecules in total that match the specified criteria, and summarizing 20 of them below. 
+
+The search focused on long-chain paraffins, fatty acids, and fatty alcohols with melting points between 40 and 80 °C, a predicted latent heat of fusion of at least 150 kJ/kg, and a low vapor pressure ($\le 10^{-3}$ atm). 
+
+Many of the results are complex esters or derivatives (e.g., glycerides) that match the "long-chain" structural pattern. For a solar hot-water system, simple linear alkanes (paraffins) or pure fatty acids are typically preferred for their stability and predictable phase behavior. Among the previewed results, ID 1656796 is a long-chain paraffin with a high latent heat of fusion ($\approx 219$ kJ/kg).
+
+Please note that all property values are predictions from an AI model (EXAONE Discovery UMD v2.1).
+
+| ID | Melting Point (°C) | Latent Heat of Fusion (kJ/kg) | Vapor Pressure (atm) | SMILES |
+| --- | --- | --- | --- | --- |
+| 32724085 | 40.00 | 156.49 | $6.68 \times 10^{-8}$ | CCCCCCCCC(=O)N(C)C(C)CC#N |
+| 115566167 | 40.00 | 161.98 | $5.62 \times 10^{-17}$ | CCCCCCCCC=CCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCCCCCC |
+| 101023577 | 40.00 | 182.91 | $8.53 \times 10^{-17}$ | CCCCCCCCCCCCCCCCCCCCC(=O)OC[C@H](COC(=O)CCCCCCCCCCCCC(C)CC)OC(=O)CCCCCCCCCCCCCCC |
+| 1656796 | 40.00 | 219.30 | $3.67 \times 10^{-15}$ | CCCCCCCCCCCCCCCCC(C)CCCCCCCCCCCC(C)CCCC |
+| 31348014 | 40.00 | 162.24 | $1.40 \times 10^{-14}$ | CCCCCCCCCCCCCCCCCCC(=O)O[C@H](COC(=O)CCCCCCC)COC(=O)CCCCCCCCCCCCCCCCC(C)CC |
+| 1484261 | 40.00 | 165.42 | $7.56 \times 10^{-15}$ | CCCCCCCCCCCCCC(=O)O[C@H](COC(=O)CCCCCCCCCCC(C)C)COC(=O)CCCCCCCCC(C)C |
+| 19684269 | 40.00 | 191.29 | $3.10 \times 10^{-17}$ | CC(C)CCCCCCCCCCCCCCCCC(=O)O[C@H](COC(=O)CCCCCCCCCCCCCC(C)C)COC(=O)CCCCCCCCCCCCC(C)C |
+| 95532504 | 40.00 | 189.03 | $6.03 \times 10^{-17}$ | CCCCCCCCCCCCCCCCCCCC(=O)O[C@@H](COC(=O)CCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCC(C)C |
+| 67484050 | 40.00 | 166.24 | $1.27 \times 10^{-13}$ | CCCCCCCCCCCCCCCCCC(=O)OC(CCCCC)OC(=O)CCCCCCCCCCCCCCCCC |
+| 88551238 | 40.01 | 166.79 | $9.11 \times 10^{-9}$ | CCCCCCCCCCCCOCC=CCO |
+| 107454497 | 40.01 | 175.14 | $2.87 \times 10^{-10}$ | CCCCCCCCCCCCCCCCCCc1ccccn1 |
+| 57078806 | 40.01 | 154.90 | $6.24 \times 10^{-10}$ | CCCCCCCCC(=O)CCC=CCCCCC(=O)O |
+| 13690343 | 40.01 | 188.38 | $1.24 \times 10^{-16}$ | CCCCCCCCCCCCCCCCCCCC(=O)OC[C@@H](COC(=O)CCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCC |
+| 1519619 | 40.01 | 151.63 | $6.82 \times 10^{-15}$ | CCCCCCCCC=CCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCCCC |
+| 110023320 | 40.01 | 172.31 | $1.33 \times 10^{-15}$ | CCCCCCCCCCCCCCCCCCC(=O)OC[C@H](COC(=O)CCCCCCCCCCCCCCC(C)C)OC(=O)CCCCCCCCCC(C)C |
+| 29647595 | 40.01 | 183.45 | $2.95 \times 10^{-6}$ | CC#CCCCCCCCCC(C)=O |
+| 1040929 | 40.01 | 183.34 | $5.38 \times 10^{-18}$ | CCC(C)CCCCCCCCCCCCCCCCCCCCC(=O)O[C@@H](COC(=O)CCCCCCCCCCCCCCC(C)C)COC(=O)CCCCCCCCCCCCC(C)C |
+| 100739946 | 40.01 | 172.54 | $4.84 \times 10^{-15}$ | CCCCCCCCCCCCCCCCC(=O)OC[C@H](COC(=O)CCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCC(C)C |
+| 92161765 | 40.01 | 153.77 | $9.56 \times 10^{-17}$ | CCCCCCC=CCCCCCCCCCC(=O)OC(COC(=O)CCCCCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCCCCCCCCCC |
+| 30822846 | 40.01 | 176.78 | $2.25 \times 10^{-9}$ | CCCCCC(CC)CCCCCCCCCCCC#N |
+
+### Conditions
+| label | requested condition | applied condition | basis |
+| :--- | :--- | :--- | :--- |
+| (as stated) | melting between 40 and 80 °C | mp between 40 and 80 °C | - |
+| (as stated) | latent heat of fusion $\ge 150$ kJ/kg | ((mp + 273.15) * sle) / mw $\ge 150$ | Derived from $T_m \times \Delta S_{fus} / MW$ |
+| (reinterpreted) | low vapour pressure | vp $\le 0.001$ atm | Threshold chosen to ensure stability and minimize leakage in thermal storage |
+| (as stated) | long-chain paraffins, fatty acids, and alcohols | structural filters for long_chain, fatty_acid, fatty_alcohol | - |
+| (dropped) | high thermal conductivity | - | Not available as a property in this database |
+| (dropped) | chemical stability | - | Not available as a property in this database |
+| (dropped) | non-toxicity | - | Not available as a property in this database |
+| (dropped) | non-flammability | - | Not available as a property in this database |
+| (dropped) | freedom from supercooling or phase separation | - | Not available as a property in this database |
+
+---
+**Applied conditions (recorded by the harness, not written by the model)**
+- property mp 40 C ~ 80 C
+- expression ((mp + 273.15) * sle) / mw >= 150 kJ/kg
+- property vp <= 0.001 atm
+- at least one of (OR): SMARTS [CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R] / SMARTS [CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-C(=O)-[OX2H1] / SMARTS [CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4;H2,H3;!R]-[CX4H2;!R]-[OX2H]
+
+These are the conditions the executed query actually carried. Anything the answer above claims beyond this list was not applied.
+
+_The model's own note when it made this call:_ I have the structural filters for long-chain paraffins, fatty acids, and fatty alcohols, and the formula for latent heat of fusion. Now I will search for molecules that meet all the criteria: melting point between 40 and 80 °C, latent heat of fusion >= 150 kJ/kg, and low vapor pressure. For 'low vapor pressure', I will use a threshold of 1e-3 atm, which is typical for stable PCMs in this temperature range to prevent evaporation and leakage. I will combine the structural filters using the 'cls' or_tag.

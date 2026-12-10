@@ -1,0 +1,23 @@
+{
+ "id": 23,
+ "group": "B",
+ "category": "B9_PathTopology",
+ "question": "Find substances that contain both a ketone and an amine; with four or more atoms (only C or O allowed) strictly between the two groups along the shortest path.",
+ "seq": 13,
+ "status": "error",
+ "error": "DataException: could not create molecule from SMILES '[#6][CX3](=O)[#6]~[#6,O]{0,3}~[#7]'\nLINE 1: ...:qmol AND m.mol @> '[#7]'::qmol AND NOT (m.mol @> '[#6][CX3]...\n                                                             ^",
+ "elapsed_sec": 3.22,
+ "answer": "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> '[#6][CX3](=O)[#6]'::qmol AND m.mol @> '[#7]'::qmol AND NOT (m.mol @> '[#6][CX3](=O)[#6]~[#6,O]{0,3}~[#7]'::qmol)",
+ "reasoning": "",
+ "returned_ids": [],
+ "n_returned": 0,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "unparseable",
+  "sql": "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> '[#6][CX3](=O)[#6]'::qmol AND m.mol @> '[#7]'::qmol AND NOT (m.mol @> '[#6][CX3](=O)[#6]~[#6,O]{0,3}~[#7]'::qmol)",
+  "rowcount": null,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

@@ -1,0 +1,146 @@
+# Agent configuration. Database credentials are not here -- they live in
+# postgresql_connect_config.json. An argument passed to load_model(...) or Chat(...)
+# overrides the value here for that call.
+
+model:
+
+  # GPUs the model may use, as null (all), an integer, an array of integers or a
+  # comma-separated string. Applied as CUDA_VISIBLE_DEVICES before torch is imported,
+  # so it only takes effect on the first load in a process.
+  cuda_devices: [0,1]
+
+  # The model that produced the property values in the database. Every property value
+  # is a prediction from it, not a measurement, and the agent names it in the caveat it
+  # attaches to predicted values. An optional `by_version` map overrides it per version
+  # folder; without one, `default` is used.
+  prediction_model:
+    default: EXAONE Discovery UMD v2.1
+
+search:
+
+  # Upper bound on how many molecules one search_molecules call retrieves and keeps.
+  # Also the default limit when the request states no count. This is not how many rows
+  # satisfy the conditions in SQL; only a prefix (llm_input.max_smiles_rows) is
+  # described to the model.
+  max_results: 100000
+
+  # Run the post-filter (exact AccFG classification) across this many processes. The
+  # number actually used is min(this value, os.cpu_count()); 1 or less disables it.
+  post_filter_workers: 32
+  # Batches smaller than this are judged serially instead.
+  post_filter_min_rows: 128
+
+  # Which comparison a qualitative requirement ("low vapour pressure") turns into. The word
+  # fixes the direction only; the number comes with the request, and a qualitative condition
+  # sent without one is dropped with a warning rather than given an invented threshold.
+  qualitative:
+    very_low:  {op: le}
+    low:       {op: le}
+    high:      {op: ge}
+    very_high: {op: ge}
+
+# Execution budget, by size of the target database. There is one code path; the profile
+# only decides when it stops. Exhaustive finds everything satisfying the conditions;
+# bounded finds a fixed amount and the result says it stopped early.
+scale:
+
+  # auto       : read the estimated row count (pg_class.reltuples) once per session and
+  #              pick a profile from auto_threshold_rows. When the size cannot be
+  #              determined, falls back to exhaustive.
+  # exhaustive : always exhaustive, whatever the size.
+  # bounded    : always bounded, whatever the size.
+  mode: auto
+
+  # The auto decision boundary, in rows. At or below this, exhaustive.
+  auto_threshold_rows: 1000000
+
+  # Exhausting any one of these stops a bounded search, and completeness.stop_reason
+  # says which one it was.
+  bounded:
+    # Stop once this many molecules satisfying the conditions have been found. This is
+    # the primary criterion. A per-request limit (max_results) replaces it, so this
+    # value governs callers that pass none.
+    target_matches: 100000
+    # Stop after scanning this many candidate rows; null means do not stop on row count.
+    scan_budget_rows: null
+    # Past this much time, return what has been found so far as a partial result; null
+    # means no overall time limit, leaving fetch_timeout_ms as the only hard guard.
+    time_budget_ms: null
+    # The two budgets above are scaled up in proportion when a caller asks for a larger
+    # max_results. These are the ceilings on that scaling.
+    max_time_budget_ms: 1800000        # 30 minutes
+    max_scan_budget_rows: 40000000     # 40 million rows
+    # The boundary at which a structural condition is taken out of the SQL and judged
+    # with RDKit instead. If the planner's row estimate for the query without the
+    # structural condition is at or below this, the search leads with the property
+    # conditions; otherwise the structure stays in SQL as the anchor.
+    structure_in_python_max_rows: 5000000
+    # How long one FETCH may take, as a per-batch statement timeout. When it fires, the
+    # rows already retrieved are kept and the result carries stop_reason=time_budget.
+    fetch_timeout_ms: 300000
+    # The largest a batch may grow to. Batches start at first_page_size and double after
+    # each success.
+    page_size: 2000
+    first_page_size: 200
+
+  # The safety net of the exhaustive profile. A small database never reaches it.
+  exhaustive:
+    max_rows: 100000
+
+  # Where aggregate_molecules gives up on an exact value. The number of matching rows is
+  # estimated with EXPLAIN first; at or below the limit the aggregate is computed over
+  # every row, above it from an estimate or a sample. Either way the result carries an
+  # `exact` flag.
+  aggregate:
+    exact_max_rows: 200000
+    # How many matching rows a sampled aggregate aims to collect (the TABLESAMPLE
+    # fraction is chosen to produce this many).
+    sample_target_matches: 1000
+    # If a sample holds fewer matches than this, no statistic is reported.
+    min_sample_matches: 100
+    # An aggregate with a functional-group condition judges every candidate row with
+    # AccFG. Once the candidate estimate exceeds this, the sampled path is taken
+    # immediately.
+    streamed_exact_max_candidates: 5000
+
+structure:
+
+  # Whether a SMARTS the model writes out itself in count_filters, with no group name,
+  # also goes through AccFG's overlap resolution -- the queried pattern is added to the
+  # catalogue as one more entry and the algorithm runs as usual. structure_filters does
+  # not take this path.
+  #   true  : count only the matches that survive as standalone groups
+  #   false : count raw SMARTS matches literally
+  standalone_smarts: true
+
+llm_input:
+
+  # How many molecules, from the front, the model sees SMILES for when a tool result is
+  # passed to it. Rows beyond this are removed from the model's input entirely and
+  # replaced by total_found / shown_to_you metadata. Chat(max_smiles_rows=...) takes
+  # precedence. Whether SMILES are injected into the final answer is a separate,
+  # output-side setting -- see answer.inject_smiles.
+  max_smiles_rows: 20
+
+answer:
+
+  # Whether the harness fills SMILES into the final answer. It finds the ID column of
+  # the model's markdown table and injects a SMILES column by matching on ID; with no ID
+  # column nothing is injected. Overridable with Chat(inject_smiles=...).
+  inject_smiles: true
+
+  # Whether the harness appends the conditions that were actually executed, as an
+  # "Applied conditions (harness)" block, beneath the model's answer. Nothing is appended
+  # on a turn with no search or aggregate call. Overridable with
+  # Chat(applied_conditions=...).
+  applied_conditions: true
+
+  # How the harness renders a result list, for export and UI. Every format leads with the
+  # ID, because the model's answer refers to molecules by ID, and SMILES get their own
+  # line rather than a table cell. An invalid value falls back to random.
+  #   random  : pick one of the three at random per call
+  #   columns : aligned columns with SMILES on their own line
+  #   table   : a markdown table
+  #   blocks  : one block per molecule with properties inline
+  # Overridable with Chat(result_format=...).
+  result_list_format: random

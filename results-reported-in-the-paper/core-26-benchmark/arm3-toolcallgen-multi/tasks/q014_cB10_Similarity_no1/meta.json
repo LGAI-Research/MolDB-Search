@@ -1,0 +1,52 @@
+{
+ "id": 27,
+ "group": "B",
+ "category": "B10_Similarity",
+ "question": "Show me the 20 substances most similar to ibuprofen.",
+ "seq": 14,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 10.76,
+ "answer": "Ibuprofenと構造的に最も類似した物質を検索しましたが、データベース内ではIbuprofen自身（類似度 1.0）のみが見つかりました。\n\n結果として、以下の1件のみが表示されます。なお、本データベースのプロパティ値はすべてAIモデル（EXAONE Discovery UMD v2.1）による予測値です。\n\n| ID | 類似度 | 概要 |\n| :--- | :--- | :--- |\n| 52699000 | 1.0 | Ibuprofen |\n\n**Conditions**\n| label | requested condition | applied condition | basis |\n| :--- | :--- | :--- | :--- |\n| (as stated) | most similar to ibuprofen | similarity to ibuprofen (sorted) | - |",
+ "reasoning": "",
+ "returned_ids": [
+  52699000
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "tool_name": "search_molecules",
+  "tool_input": {
+   "similarity": {
+    "name": "ibuprofen",
+    "threshold": 0.5,
+    "sort": true
+   },
+   "limit": 20
+  },
+  "sql": "SELECT * FROM (\nSELECT m.id, m.smiles, tanimoto_sml(m.mfp2, morganbv_fp(mol_from_smiles(%s))) AS similarity\nFROM molecules m\nWHERE m.mfp2 %% morganbv_fp(mol_from_smiles(%s))\nORDER BY m.id\nLIMIT 10000\n) t ORDER BY similarity DESC, id LIMIT 21",
+  "system": "ref-toolcallgen-multi",
+  "prompt_sha256": "2e465366f7da30a9",
+  "src_sha256": "cf8b6120b275",
+  "trace": [
+   {
+    "turn": 1,
+    "tool": "search_molecules",
+    "input": {
+     "similarity": {
+      "name": "ibuprofen",
+      "threshold": 0.5,
+      "sort": true
+     },
+     "limit": 20
+    }
+   }
+  ],
+  "turns": 2,
+  "calls": [
+   "search_molecules"
+  ],
+  "total_found": 1
+ }
+}

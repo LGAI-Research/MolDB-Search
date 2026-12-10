@@ -1,0 +1,29 @@
+{
+ "id": 186,
+ "group": "C",
+ "category": "C7_Alias",
+ "question": "Find laughing gas.",
+ "seq": 22,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 2.83,
+ "answer": "The molecule identified as laughing gas (nitrous oxide) has the ID 118868030 and the SMILES string [N-]=[N+]=O.",
+ "reasoning": "",
+ "returned_ids": [
+  118868030
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> 'N#N=O'::mol",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 2,
+  "queries": [
+   "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> 'N#N=O'::mol"
+  ]
+ }
+}

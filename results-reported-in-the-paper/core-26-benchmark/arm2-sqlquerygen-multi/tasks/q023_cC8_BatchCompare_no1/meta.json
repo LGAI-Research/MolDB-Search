@@ -1,0 +1,33 @@
+{
+ "id": 67,
+ "group": "C",
+ "category": "C8_BatchCompare",
+ "question": "Compare the boiling points of benzene; toluene and o-xylene.",
+ "seq": 23,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 12.39,
+ "answer": "The predicted boiling points are approximately 82.8 °C for benzene, 112.0 °C for toluene, and 142.2 °C for o-xylene.",
+ "reasoning": "",
+ "returned_ids": [
+  28788754,
+  38898507,
+  110902083
+ ],
+ "n_returned": 3,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.bp FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.smiles IN ('c1ccccc1', 'Cc1ccccc1', 'Cc1ccccc1C')",
+  "rowcount": 3,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 4,
+  "queries": [
+   "SELECT m.id, m.smiles, d.bp FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.mol @> 'c1ccccc1'::qmol AND (m.mol @> 'Cc1ccccc1'::qmol OR m.mol @> 'Cc1cccc(C)c1'::qmol) AND (substruct_count(m.mol, 'c1ccccc1', true) = 1) AND (mol_numheavyatoms(m.mol) BETWEEN 6 AND 8)",
+   "SELECT m.id, m.smiles, d.bp FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.smiles IN ('c1ccccc1', 'Cc1ccccc1', 'Cc1cccc(C)c1')",
+   "SELECT m.id, m.smiles, d.bp FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.smiles IN ('c1ccccc1', 'Cc1ccccc1', 'Cc1ccccc1C')"
+  ]
+ }
+}

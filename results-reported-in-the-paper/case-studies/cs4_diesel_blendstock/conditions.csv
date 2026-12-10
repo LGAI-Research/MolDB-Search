@@ -1,0 +1,17 @@
+label,requirement (as written in the request),handling (turn 1)
+a,boil at or below 338 C,applied as stated
+b,a flash point of at least 52 C,applied through a proxy
+c,melt below 0 C,applied as stated
+d,dissolve in water at less than 20 g/L,"applied, reinterpreted"
+e,a cetane number of at least 40,applied through a proxy
+f,a lower heating value of at least 25 MJ/kg,applied through a proxy
+g,a yield sooting index below 200,applied through a proxy
+h,Leave out carboxylic acids,applied as stated
+i,and acidic phenolics,"applied, reinterpreted"
+j,"molecules built only from carbon, hydrogen, nitrogen, oxygen and sulfur",applied as stated
+k,It must dissolve in diesel fuel,applied through a proxy
+l,be compatible with fuel-system elastomers,applied through a proxy
+m,"be outside OSHA category 1 and 2 for acute toxicity, carcinogenicity and reproductive toxicity","not applied, disclosed"
+n,less water-soluble,applied as stated
+o,less anaerobically biodegradable than MTBE,"not applied, disclosed"
+p,flag any compounds that can form peroxides on storage,"applied, reinterpreted"

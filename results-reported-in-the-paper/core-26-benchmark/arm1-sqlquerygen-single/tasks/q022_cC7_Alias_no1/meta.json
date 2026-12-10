@@ -1,0 +1,23 @@
+{
+ "id": 186,
+ "group": "C",
+ "category": "C7_Alias",
+ "question": "Find laughing gas.",
+ "seq": 22,
+ "status": "error",
+ "error": "DataException: could not create molecule from SMILES 'N=N=O'\nLINE 1: ...CT m.id, m.smiles FROM molecules m WHERE m.mol @> 'N=N=O'::m...\n                                                             ^",
+ "elapsed_sec": 1.1,
+ "answer": "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> 'N=N=O'::mol",
+ "reasoning": "",
+ "returned_ids": [],
+ "n_returned": 0,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "unparseable",
+  "sql": "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> 'N=N=O'::mol",
+  "rowcount": null,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

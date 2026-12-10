@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "name": "Molecular database search -- the 26 requests reported in the paper",
+  "n_questions": 26,
+  "n_types": 26,
+  "note": "One request per capability type. See design.md."
+ },
+ "groups": {
+  "A": {
+   "title": "Group A — property search",
+   "description": "Searches answered from the dense property columns (or a property derived from them).",
+   "scoring": "Retrieval F1 against the answer key — a returned substance that fails the property conditions costs precision, and one that satisfies them but is missing costs recall."
+  },
+  "B": {
+   "title": "Group B — structure search",
+   "description": "Searches answered from the RDKit molecular structure (substructures, functional groups, elements, molecular formula, paths, similarity, stereochemistry).",
+   "scoring": "Retrieval F1 against the answer key — a returned substance that fails the structural conditions costs precision, and one that satisfies them but is missing costs recall."
+  },
+  "C": {
+   "title": "Group C — identifier and name lookup",
+   "description": "Identifiers (CAS/SMILES/InChIKey) and names (IUPAC systematic name, brand name, abbreviation, common name) -> resolve, look up or compare one specific substance. **Resolving a name is a test of the model's knowledge** (the toy database has no name table), and an offline run cannot resolve externally, so the execution environment must be recorded with the results.",
+   "scoring": "Identifier or name -> the target molecule. Retrieval F1 against the answer key: C1-C7 over the one target molecule (recall is 1 once it is found, precision is its share of the returned list), and C8, the batch comparison, over all the named molecules."
+  },
+  "D": {
+   "title": "Group D — combined",
+   "description": "Searches that need two or more basic capabilities combined (A properties, B structure, C lookup). Each subtype states which capabilities it combines, as (A + B), at the end of its definition.",
+   "scoring": "Retrieval F1 against the answer key — every combined condition has to be satisfied at once."
+  }
+ },
+ "categories": [
+  {
+   "code": "A1_SimpleProperty",
+   "group": "A",
+   "definition": "a filter on one or two numeric properties"
+  },
+  {
+   "code": "A2_UnitConversion",
+   "group": "A",
+   "definition": "a filter on one or two numeric properties where the user states the value in a unit different from the database's native unit (temperature C/F/K, density g/cm3 vs kg/m3, kJ/mol vs kcal/mol, A^2 vs nm^2) -- tests unit conversion in isolation, separate from the mixed-unit combined type D1"
+  },
+  {
+   "code": "A3_DerivedProperty",
+   "group": "A",
+   "definition": "a filter on a derived (computed) property — bandgap = LUMO-HOMO, specific volume = 1/density, liquid range = bp-mp, vaporization entropy, Tb/Tc, all computed from base columns"
+  },
+  {
+   "code": "A4_Ranking",
+   "group": "A",
+   "definition": "sorted top-k (the highest/lowest N -> a unique answer). Ranking by property value (comparison against a reference substance is separated out as the combined type D2)"
+  },
+  {
+   "code": "B1_Substructure_FuncGroup",
+   "group": "B",
+   "definition": "named functional groups and compound named patterns — single groups (nitrile, thioether) plus compound ones (urea)"
+  },
+  {
+   "code": "B2_Substructure_Ring",
+   "group": "B",
+   "definition": "named ring systems (pyridine, piperidine, thiophene) — given by name (a SMILES typed directly is B4)"
+  },
+  {
+   "code": "B3_Substructure_Branch",
+   "group": "B",
+   "definition": "branching patterns (tert-butyl, isopropyl, sec-butyl, TMS/trimethylsilyl, quaternary carbon)"
+  },
+  {
+   "code": "B4_Substructure_SMILES",
+   "group": "B",
+   "definition": "a raw SMILES fragment given as a substructure to search for"
+  },
+  {
+   "code": "B5_SmartsPattern",
+   "group": "B",
+   "definition": "the user types a SMARTS directly (via verify_smarts; advanced syntax)"
+  },
+  {
+   "code": "B6_ElementComposition",
+   "group": "B",
+   "definition": "elements included/excluded/restricted-to, plus isotopes"
+  },
+  {
+   "code": "B7_FormulaSearch",
+   "group": "B",
+   "definition": "search by exact molecular formula"
+  },
+  {
+   "code": "B8_GroupCount",
+   "group": "B",
+   "definition": "an upper or lower bound on the number of functional groups"
+  },
+  {
+   "code": "B9_PathTopology",
+   "group": "B",
+   "definition": "the number of atoms between two functional groups / element restrictions along the path"
+  },
+  {
+   "code": "B10_Similarity",
+   "group": "B",
+   "definition": "top-k by similarity to a reference molecule (the N most similar)."
+  },
+  {
+   "code": "B11_Stereochemistry",
+   "group": "B",
+   "definition": "R/S, E/Z, stereocentres"
+  },
+  {
+   "code": "C1_CasLookup",
+   "group": "C",
+   "definition": "CAS registry number -> look up the substance (exact identifier match)"
+  },
+  {
+   "code": "C2_SmilesLookup",
+   "group": "C",
+   "definition": "SMILES -> look up the substance"
+  },
+  {
+   "code": "C3_InChIKeyLookup",
+   "group": "C",
+   "definition": "InChIKey -> look up the substance"
+  },
+  {
+   "code": "C4_IupacName",
+   "group": "C",
+   "definition": "IUPAC / systematic name -> resolve (reading a systematic name that differs from the common one)"
+  },
+  {
+   "code": "C5_TradeName",
+   "group": "C",
+   "definition": "brand or trade name -> resolve to the active-ingredient molecule"
+  },
+  {
+   "code": "C6_Abbreviation",
+   "group": "C",
+   "definition": "abbreviation (EtOH, DMSO) -> resolve"
+  },
+  {
+   "code": "C7_Alias",
+   "group": "C",
+   "definition": "common name or alias (wood alcohol, table sugar) -> resolve"
+  },
+  {
+   "code": "C8_BatchCompare",
+   "group": "C",
+   "definition": "compare the properties of several specific molecules side by side (batch lookup)"
+  },
+  {
+   "code": "D1_Property_Structure",
+   "group": "D",
+   "definition": "several property ranges + elements/functional groups + boolean (OR/AND) + mixed units (A + B)"
+  },
+  {
+   "code": "D2_Property_Reference",
+   "group": "D",
+   "definition": "look up a reference molecule's property value and filter or compare on that value (A + C)"
+  },
+  {
+   "code": "D3_Property_Structure_Reference",
+   "group": "D",
+   "definition": "compare a reference molecule's property *and* require structural conditions (functional group, element, ring) (A + B + C)"
+  }
+ ],
+ "questions": [
+  {
+   "id": 1,
+   "group": "A",
+   "category": "A1_SimpleProperty",
+   "question": "Find substances with a LogP between 1.0 and 1.15."
+  },
+  {
+   "id": 8,
+   "group": "D",
+   "category": "D1_Property_Structure",
+   "question": "Find all substances with a melting point below 25 C; a lower flammability limit above 50 degrees C; no bromine or iodine; containing either a ketone or an aldehyde and no thiol."
+  },
+  {
+   "id": 11,
+   "group": "B",
+   "category": "B6_ElementComposition",
+   "question": "Find substances that contain phosphorus but no nitrogen."
+  },
+  {
+   "id": 17,
+   "group": "B",
+   "category": "B1_Substructure_FuncGroup",
+   "question": "Find substances that contain a carboxylic acid group, an amine group, and an ether group — all three."
+  },
+  {
+   "id": 20,
+   "group": "B",
+   "category": "B3_Substructure_Branch",
+   "question": "Find substances that contain a tert-butyl group."
+  },
+  {
+   "id": 23,
+   "group": "B",
+   "category": "B9_PathTopology",
+   "question": "Find substances that contain both a ketone and an amine; with four or more atoms (only C or O allowed) strictly between the two groups along the shortest path."
+  },
+  {
+   "id": 27,
+   "group": "B",
+   "category": "B10_Similarity",
+   "question": "Show me the 20 substances most similar to ibuprofen."
+  },
+  {
+   "id": 32,
+   "group": "C",
+   "category": "C1_CasLookup",
+   "question": "Find the substance registered under CAS number 71-43-2."
+  },
+  {
+   "id": 34,
+   "group": "C",
+   "category": "C2_SmilesLookup",
+   "question": "I want to know the properties of the substance O(CC)CC."
+  },
+  {
+   "id": 36,
+   "group": "C",
+   "category": "C3_InChIKeyLookup",
+   "question": "Find the substance with InChIKey VYFYYTLLBUKUHU-UHFFFAOYSA-N."
+  },
+  {
+   "id": 38,
+   "group": "A",
+   "category": "A4_Ranking",
+   "question": "Find the 20 substances with the highest dipole moment among those with a boiling point of 200 oC or less."
+  },
+  {
+   "id": 39,
+   "group": "D",
+   "category": "D2_Property_Reference",
+   "question": "Find substances with a melting point higher than that of caffeine."
+  },
+  {
+   "id": 47,
+   "group": "B",
+   "category": "B4_Substructure_SMILES",
+   "question": "Find molecules that contain the CC#N substructure."
+  },
+  {
+   "id": 52,
+   "group": "B",
+   "category": "B5_SmartsPattern",
+   "question": "Find molecules matching the SMARTS pattern [c][CX3](=O)[OX2H1]."
+  },
+  {
+   "id": 67,
+   "group": "C",
+   "category": "C8_BatchCompare",
+   "question": "Compare the boiling points of benzene; toluene and o-xylene."
+  },
+  {
+   "id": 72,
+   "group": "B",
+   "category": "B7_FormulaSearch",
+   "question": "Find substances with the molecular formula C4H8O2."
+  },
+  {
+   "id": 77,
+   "group": "C",
+   "category": "C5_TradeName",
+   "question": "Find Aspirin."
+  },
+  {
+   "id": 78,
+   "group": "C",
+   "category": "C6_Abbreviation",
+   "question": "Find EtOH."
+  },
+  {
+   "id": 82,
+   "group": "B",
+   "category": "B8_GroupCount",
+   "question": "Find substances that have exactly three hydroxyl groups."
+  },
+  {
+   "id": 87,
+   "group": "B",
+   "category": "B11_Stereochemistry",
+   "question": "Find molecules with an R-configured chiral center and four or more defined stereocenters."
+  },
+  {
+   "id": 132,
+   "group": "A",
+   "category": "A3_DerivedProperty",
+   "question": "Find molecules with a band gap below 3.5 eV."
+  },
+  {
+   "id": 143,
+   "group": "D",
+   "category": "D3_Property_Structure_Reference",
+   "question": "Find substances with a melting point higher than that of morphine that contain a hydroxyl group."
+  },
+  {
+   "id": 148,
+   "group": "B",
+   "category": "B2_Substructure_Ring",
+   "question": "Find molecules that contain two or more pyridine rings."
+  },
+  {
+   "id": 172,
+   "group": "C",
+   "category": "C4_IupacName",
+   "question": "Find propan-2-one."
+  },
+  {
+   "id": 186,
+   "group": "C",
+   "category": "C7_Alias",
+   "question": "Find laughing gas."
+  },
+  {
+   "id": 187,
+   "group": "A",
+   "category": "A2_UnitConversion",
+   "question": "Find substances with a boiling point below 210 F."
+  }
+ ]
+}

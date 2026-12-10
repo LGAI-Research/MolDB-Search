@@ -1,0 +1,25 @@
+{
+ "id": 36,
+ "group": "C",
+ "category": "C3_InChIKeyLookup",
+ "question": "Find the substance with InChIKey VYFYYTLLBUKUHU-UHFFFAOYSA-N.",
+ "seq": 18,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 1.37,
+ "answer": "SELECT m.id, m.smiles FROM molecules m WHERE m.inchikey = 'VYFYYTLLBUKUHU-UHFFFAOYSA-N'",
+ "reasoning": "",
+ "returned_ids": [
+  11539142
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles FROM molecules m WHERE m.inchikey = 'VYFYYTLLBUKUHU-UHFFFAOYSA-N'",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

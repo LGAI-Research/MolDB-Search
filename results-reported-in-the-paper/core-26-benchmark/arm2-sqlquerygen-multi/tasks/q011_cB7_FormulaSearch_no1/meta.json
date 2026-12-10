@@ -1,0 +1,39 @@
+{
+ "id": 72,
+ "group": "B",
+ "category": "B7_FormulaSearch",
+ "question": "Find substances with the molecular formula C4H8O2.",
+ "seq": 11,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 18.25,
+ "answer": "The substances with the molecular formula C4H8O2 are:\n- OCCC1CO1 (id: 31317333)\n- CC(C)=COO (id: 47806987)\n- C/C=C/OCO (id: 50758062)\n- C=C(O)CCO (id: 96358061)\n- C=[O+][C-](C)OC (id: 55421342)\n- CC(O)=CCO (id: 81843298)\n- CCC1OCO1 (id: 99383407)\n- CCOC(C)=O (id: 105512088)\n- C[C@@H]1O[C@H]1CO (id: 138966214)",
+ "reasoning": "",
+ "returned_ids": [
+  31317333,
+  47806987,
+  50758062,
+  96358061,
+  55421342,
+  81843298,
+  99383407,
+  105512088,
+  138966214
+ ],
+ "n_returned": 9,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE d.mw BETWEEN 88.05 AND 88.15 AND mol_numheavyatoms(m.mol) = 6 AND mol_numheteroatoms(m.mol) = 2 AND m.mol @> '[#6]'::qmol AND NOT (m.mol @> '[#7,#15,#16,#17,#35,#53,#9]'::qmol)",
+  "rowcount": 9,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 4,
+  "queries": [
+   "SELECT m.id, m.smiles, d.mw FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE d.mw BETWEEN 88.05 AND 88.15",
+   "SELECT m.id, m.smiles, d.mw FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE d.mw BETWEEN 88.05 AND 88.15 AND mol_numheavyatoms(m.mol) = 6 AND mol_numheteroatoms(m.mol) = 2",
+   "SELECT m.id, m.smiles FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE d.mw BETWEEN 88.05 AND 88.15 AND mol_numheavyatoms(m.mol) = 6 AND mol_numheteroatoms(m.mol) = 2 AND m.mol @> '[#6]'::qmol AND NOT (m.mol @> '[#7,#15,#16,#17,#35,#53,#9]'::qmol)"
+  ]
+ }
+}

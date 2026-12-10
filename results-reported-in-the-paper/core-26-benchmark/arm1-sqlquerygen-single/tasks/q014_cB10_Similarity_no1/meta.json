@@ -1,0 +1,25 @@
+{
+ "id": 27,
+ "group": "B",
+ "category": "B10_Similarity",
+ "question": "Show me the 20 substances most similar to ibuprofen.",
+ "seq": 14,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 4.32,
+ "answer": "SELECT m.id, m.smiles\nFROM molecules m\nWHERE m.mfp2 % morganbv_fp(mol_from_smiles('CC(C)CC1=CC=C(C=C1)C(C)CC(=O)O'))\nORDER BY tanimoto_sml(m.mfp2, morganbv_fp(mol_from_smiles('CC(C)CC1=CC=C(C=C1)C(C)CC(=O)O'))) DESC\nLIMIT 20",
+ "reasoning": "",
+ "returned_ids": [
+  52699000
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles\nFROM molecules m\nWHERE m.mfp2 % morganbv_fp(mol_from_smiles('CC(C)CC1=CC=C(C=C1)C(C)CC(=O)O'))\nORDER BY tanimoto_sml(m.mfp2, morganbv_fp(mol_from_smiles('CC(C)CC1=CC=C(C=C1)C(C)CC(=O)O'))) DESC\nLIMIT 20",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

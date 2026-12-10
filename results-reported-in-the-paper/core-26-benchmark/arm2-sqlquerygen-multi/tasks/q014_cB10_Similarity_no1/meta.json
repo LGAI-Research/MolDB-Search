@@ -1,0 +1,48 @@
+{
+ "id": 27,
+ "group": "B",
+ "category": "B10_Similarity",
+ "question": "Show me the 20 substances most similar to ibuprofen.",
+ "seq": 14,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 45.74,
+ "answer": "The 20 substances most similar to ibuprofen (based on Tanimoto similarity of Morgan fingerprints) are:\n\n1.  **ID 52699000**: CC(C)Cc1ccc(C(C)C(=O)O)cc1 (Similarity: 0.625)\n2.  **ID 64050478**: CC(C)Cc1ccc(CC(=O)N[C@@H](C)CC(=O)c2ccco2)cc1 (Similarity: 0.444)\n3.  **ID 27152220**: CCC(=O)Nc1ccc(C(O)CC(C)C)cc1 (Similarity: 0.381)\n4.  **ID 28266557**: CC(C)Cc1ccc(CC(C)CC#N)cc1 (Similarity: 0.378)\n5.  **ID 10886964**: COC(CC(=O)O)c1ccccc1 (Similarity: 0.368)\n6.  **ID 113723638**: CNC(c1ccc(CC(C)C)cc1)c1ccc(F)c(Cl)c1 (Similarity: 0.356)\n7.  **ID 108422496**: COc1ccc(-c2nn(C3CCCC3)c3cc(COc4ccc([C@H](C)CC(=O)O)cc4)ccc23)cc1 (Similarity: 0.338)\n8.  **ID 21501759**: CC(CC(=O)NCCC(=O)N1CCN(Cc2ccccc2)CC1)c1ccccc1 (Similarity: 0.333)\n9.  **ID 55723653**: Cc1ccc(C[NH+](C)CC(=O)Nc2ccc(C(C)C)cc2)cc1 (Similarity: 0.333)\n10. **ID 20481221**: CNCC(C)C(=O)NC(Cc1ccc(O)c(O)c1)C(=O)O (Similarity: 0.333)\n11. **ID 63185950**: CClccc(CC(Cc2ccccc2Cl)C(=O)O)cc1 (Similarity: 0.333)\n12. **ID 11262873**: COC(=O)[C@H](Cc1ccccc1)NC(=O)c1ccccc1 (Similarity: 0.318)\n13. **ID 31279098**: CC(C)(CCC(O)Cc1ccc(CC(O)CCC(C)(C)S(=O)(=O)O)cc1)S(=O)(=O)O (Similarity: 0.317)\n14. **ID 28856281**: CCCCCCCCCCC(CCCCCCCC)COC(=O)C(C)Cc1ccccc1 (Similarity: 0.313)\n15. **ID 65317050**: COc1ccc(C(C)NC(=O)N(C)CC(=O)O)cc1 (Similarity: 0.313)\n16. **ID 22451008**: C[C@@H](NC(=O)C1CCC(O)N1)[C@H](Cc1ccc(Cl)cc1)c1ccc(Cl)cc1 (Similarity: 0.309)\n17. **ID 57133292**: COC(=O)C[C@H](N)C(=O)N[C@@H](Cc1ccccc1)C(=O)OC(=O)[C@@H](N)CC(=O)O (Similarity: 0.308)\n18. **ID 12092099**: CC(NC(=O)OC(C)(C)C)Oc1ccc(CC(N)C(=O)O)cc1 (Similarity: 0.308)\n19. **ID 111329642**: COc1ccc(C(CC(=O)O)NC(=O)CNC(=O)CNC(C)=O)cc1OC (Similarity: 0.308)\n20. **ID 662954**: COc1ccc(C(CC(=O)O)CC(=O)N(CCCl)CCCl)cc1 (Similarity: 0.306)",
+ "reasoning": "",
+ "returned_ids": [
+  52699000,
+  64050478,
+  27152220,
+  28266557,
+  10886964,
+  113723638,
+  108422496,
+  21501759,
+  55723653,
+  20481221,
+  63185950,
+  11262873,
+  31279098,
+  28856281,
+  65317050,
+  22451008,
+  57133292,
+  12092099,
+  111329642,
+  662954
+ ],
+ "n_returned": 20,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, tanimoto_sml(m.mfp2, morganbv_fp(mol_from_smiles('CC(C)CC1=CC=C(C=C1)C(C)CC(=O)O'))) AS similarity\nFROM molecules m\nORDER BY similarity DESC\nLIMIT 20",
+  "rowcount": 20,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 2,
+  "queries": [
+   "SELECT m.id, m.smiles, tanimoto_sml(m.mfp2, morganbv_fp(mol_from_smiles('CC(C)CC1=CC=C(C=C1)C(C)CC(=O)O'))) AS similarity\nFROM molecules m\nORDER BY similarity DESC\nLIMIT 20"
+  ]
+ }
+}

@@ -1,0 +1,1348 @@
+{
+ "_note": "The 26 requests the paper reports. The reported figure is the S axis: retrieval F1 of the returned ids against the answer key, so item.score equals axes.S.score throughout. The other three axes do not contribute here — V is not used, R is unscored because no judge was configured (where a question has claims, its weight is renormalised onto S), and L carries no gate, so an L of 0 records that the run itself errored without changing the score.",
+ "source_run": "results_sqlquerygen-single_10k_20261115_125737",
+ "n_items": 26,
+ "items": [
+  {
+   "seq": 1,
+   "no": 1,
+   "id": "1",
+   "group": "A",
+   "category": "A1_SimpleProperty",
+   "task": "q001_cA1_SimpleProperty_no1",
+   "n_returned": 255,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 255,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "n_gold": 255,
+     "n_returned": 255,
+     "n_correct": 255,
+     "counted": "f1",
+     "chance_precision": 0.0255
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(P=1.00, R=1.0000, 255/255 of |gold|=255, f1)"
+  },
+  {
+   "seq": 2,
+   "no": 1,
+   "id": "187",
+   "group": "A",
+   "category": "A2_UnitConversion",
+   "task": "q002_cA2_UnitConversion_no1",
+   "n_returned": 238,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 238,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "n_gold": 238,
+     "n_returned": 238,
+     "n_correct": 238,
+     "counted": "f1",
+     "chance_precision": 0.0238
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(P=1.00, R=1.0000, 238/238 of |gold|=238, f1)"
+  },
+  {
+   "seq": 3,
+   "no": 1,
+   "id": "132",
+   "group": "A",
+   "category": "A3_DerivedProperty",
+   "task": "q003_cA3_DerivedProperty_no1",
+   "n_returned": 250,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 250,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "n_gold": 250,
+     "n_returned": 250,
+     "n_correct": 250,
+     "counted": "f1",
+     "chance_precision": 0.025
+    },
+    "R": {
+     "score": null,
+     "reason": "no judge configured (--judge/BENCH_JUDGE)",
+     "n_claims": 2
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 50.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": true,
+    "skipped": [
+     {
+      "axis": "R",
+      "weight": 50.0,
+      "reason": "no judge configured (--judge/BENCH_JUDGE)"
+     }
+    ]
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(P=1.00, R=1.0000, 250/250 of |gold|=250, f1) · R unscored(no judge configured (--judge/BENCH_JUDGE)) -> renormalised over the other axes"
+  },
+  {
+   "seq": 4,
+   "no": 1,
+   "id": "38",
+   "group": "A",
+   "category": "A4_Ranking",
+   "task": "q004_cA4_Ranking_no1",
+   "n_returned": 20,
+   "scorer": "golden4",
+   "mode": "rank",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 20,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "n_gold": 20,
+     "n_returned": 20,
+     "n_correct": 20,
+     "counted": "f1",
+     "chance_precision": 0.002
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(P=1.00, R=1.0000, 20/20 of |gold|=20, f1)"
+  },
+  {
+   "seq": 5,
+   "no": 1,
+   "id": "17",
+   "group": "B",
+   "category": "B1_Substructure_FuncGroup",
+   "task": "q005_cB1_Substructure_FuncGroup_no1",
+   "n_returned": 190,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 48.61,
+   "passed": false,
+   "n_correct": 61,
+   "axes": {
+    "S": {
+     "score": 48.61,
+     "precision": 0.3211,
+     "recall": 1.0,
+     "n_gold": 61,
+     "n_returned": 190,
+     "n_correct": 61,
+     "counted": "f1",
+     "chance_precision": 0.0061
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 48.61,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 48.61
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 48.61(P=0.32, R=1.0000, 61/190 of |gold|=61, f1)"
+  },
+  {
+   "seq": 6,
+   "no": 1,
+   "id": "148",
+   "group": "B",
+   "category": "B2_Substructure_Ring",
+   "task": "q006_cB2_Substructure_Ring_no1",
+   "n_returned": 118,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 76.04,
+   "passed": false,
+   "n_correct": 73,
+   "axes": {
+    "S": {
+     "score": 76.04,
+     "precision": 0.6186,
+     "recall": 0.9865,
+     "n_gold": 74,
+     "n_returned": 118,
+     "n_correct": 73,
+     "counted": "f1",
+     "chance_precision": 0.0074
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 76.04,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 76.04
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 76.04(P=0.62, R=0.9865, 73/118 of |gold|=74, f1)"
+  },
+  {
+   "seq": 7,
+   "no": 1,
+   "id": "20",
+   "group": "B",
+   "category": "B3_Substructure_Branch",
+   "task": "q007_cB3_Substructure_Branch_no1",
+   "n_returned": 3296,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 24.82,
+   "passed": false,
+   "n_correct": 467,
+   "axes": {
+    "S": {
+     "score": 24.82,
+     "precision": 0.1417,
+     "recall": 1.0,
+     "n_gold": 467,
+     "n_returned": 3296,
+     "n_correct": 467,
+     "counted": "f1",
+     "chance_precision": 0.0467
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 24.82,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 24.82
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 24.82(P=0.14, R=1.0000, 467/3296 of |gold|=467, f1)"
+  },
+  {
+   "seq": 8,
+   "no": 1,
+   "id": "47",
+   "group": "B",
+   "category": "B4_Substructure_SMILES",
+   "task": "q008_cB4_Substructure_SMILES_no1",
+   "n_returned": 475,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 72.48,
+   "passed": false,
+   "n_correct": 270,
+   "axes": {
+    "S": {
+     "score": 72.48,
+     "precision": 0.5684,
+     "recall": 1.0,
+     "n_gold": 270,
+     "n_returned": 475,
+     "n_correct": 270,
+     "counted": "f1",
+     "chance_precision": 0.027
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 72.48,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 72.48
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 72.48(P=0.57, R=1.0000, 270/475 of |gold|=270, f1)"
+  },
+  {
+   "seq": 9,
+   "no": 1,
+   "id": "52",
+   "group": "B",
+   "category": "B5_SmartsPattern",
+   "task": "q009_cB5_SmartsPattern_no1",
+   "n_returned": 193,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 193,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "n_gold": 193,
+     "n_returned": 193,
+     "n_correct": 193,
+     "counted": "f1",
+     "chance_precision": 0.0193
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(P=1.00, R=1.0000, 193/193 of |gold|=193, f1)"
+  },
+  {
+   "seq": 10,
+   "no": 1,
+   "id": "11",
+   "group": "B",
+   "category": "B6_ElementComposition",
+   "task": "q010_cB6_ElementComposition_no1",
+   "n_returned": 101,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 101,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "n_gold": 101,
+     "n_returned": 101,
+     "n_correct": 101,
+     "counted": "f1",
+     "chance_precision": 0.0101
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(P=1.00, R=1.0000, 101/101 of |gold|=101, f1)"
+  },
+  {
+   "seq": 11,
+   "no": 1,
+   "id": "72",
+   "group": "B",
+   "category": "B7_FormulaSearch",
+   "task": "q011_cB7_FormulaSearch_no1",
+   "n_returned": 24,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 47.37,
+   "passed": false,
+   "n_correct": 9,
+   "axes": {
+    "S": {
+     "score": 47.37,
+     "precision": 0.375,
+     "recall": 0.6429,
+     "n_gold": 14,
+     "n_returned": 24,
+     "n_correct": 9,
+     "counted": "f1",
+     "chance_precision": 0.0014
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 47.37,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 47.37
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 47.37(P=0.38, R=0.6429, 9/24 of |gold|=14, f1)"
+  },
+  {
+   "seq": 12,
+   "no": 1,
+   "id": "82",
+   "group": "B",
+   "category": "B8_GroupCount",
+   "task": "q012_cB8_GroupCount_no1",
+   "n_returned": 575,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 4.32,
+   "passed": false,
+   "n_correct": 14,
+   "axes": {
+    "S": {
+     "score": 4.32,
+     "precision": 0.0243,
+     "recall": 0.1918,
+     "n_gold": 73,
+     "n_returned": 575,
+     "n_correct": 14,
+     "counted": "f1",
+     "chance_precision": 0.0073
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 4.32,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 4.32
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 4.32(P=0.02, R=0.1918, 14/575 of |gold|=73, f1)"
+  },
+  {
+   "seq": 13,
+   "no": 1,
+   "id": "23",
+   "group": "B",
+   "category": "B9_PathTopology",
+   "task": "q013_cB9_PathTopology_no1",
+   "n_returned": 0,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 0.0,
+   "passed": false,
+   "n_correct": 0,
+   "axes": {
+    "S": {
+     "score": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "n_gold": 31,
+     "n_returned": 0,
+     "n_correct": 0,
+     "counted": "f1",
+     "chance_precision": 0.0031
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 0,
+     "reason": "run status=error"
+    }
+   },
+   "composition": {
+    "score": 0.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 0.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 0.0(P=0.00, R=0.0000, 0/0 of |gold|=31, f1)"
+  },
+  {
+   "seq": 14,
+   "no": 1,
+   "id": "27",
+   "group": "B",
+   "category": "B10_Similarity",
+   "task": "q014_cB10_Similarity_no1",
+   "n_returned": 1,
+   "scorer": "golden4",
+   "mode": "rank",
+   "graded": true,
+   "score": 9.52,
+   "passed": false,
+   "n_correct": 1,
+   "axes": {
+    "S": {
+     "score": 9.52,
+     "precision": 1.0,
+     "recall": 0.05,
+     "n_gold": 20,
+     "n_returned": 1,
+     "n_correct": 1,
+     "counted": "f1",
+     "matched_variant": "morgan_r1_128bit_tanimoto__incl_self",
+     "n_variants_tried": 114,
+     "chance_precision": 0.002
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 9.52,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 9.52
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 9.52(P=1.00, R=0.0500, 1/1 of |gold|=20, f1)"
+  },
+  {
+   "seq": 15,
+   "no": 1,
+   "id": "87",
+   "group": "B",
+   "category": "B11_Stereochemistry",
+   "task": "q015_cB11_Stereochemistry_no1",
+   "n_returned": 100,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 13.73,
+   "passed": false,
+   "n_correct": 23,
+   "axes": {
+    "S": {
+     "score": 13.73,
+     "precision": 0.23,
+     "recall": 0.0979,
+     "n_gold": 235,
+     "n_returned": 100,
+     "n_correct": 23,
+     "counted": "f1",
+     "chance_precision": 0.0235
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 13.73,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 13.73
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 13.73(P=0.23, R=0.0979, 23/100 of |gold|=235, f1)"
+  },
+  {
+   "seq": 16,
+   "no": 1,
+   "id": "32",
+   "group": "C",
+   "category": "C1_CasLookup",
+   "task": "q016_cC1_CasLookup_no1",
+   "n_returned": 1,
+   "scorer": "golden4",
+   "mode": "lookup",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 1,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "rank": 1,
+     "n_gold": 1,
+     "n_returned": 1,
+     "n_correct": 1,
+     "counted": "f1",
+     "precision": 1.0,
+     "recall": 1.0,
+     "k": 1
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(rank=1, 1 returned, f1)"
+  },
+  {
+   "seq": 17,
+   "no": 1,
+   "id": "34",
+   "group": "C",
+   "category": "C2_SmilesLookup",
+   "task": "q017_cC2_SmilesLookup_no1",
+   "n_returned": 0,
+   "scorer": "golden4",
+   "mode": "lookup",
+   "graded": true,
+   "score": 0.0,
+   "passed": false,
+   "n_correct": 0,
+   "axes": {
+    "S": {
+     "score": 0.0,
+     "rank": null,
+     "n_gold": 1,
+     "n_returned": 0,
+     "n_correct": 0,
+     "counted": "f1",
+     "precision": 0.0,
+     "recall": 0.0,
+     "k": 1
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 0.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 0.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 0.0(rank=None, 0 returned, f1)"
+  },
+  {
+   "seq": 18,
+   "no": 1,
+   "id": "36",
+   "group": "C",
+   "category": "C3_InChIKeyLookup",
+   "task": "q018_cC3_InChIKeyLookup_no1",
+   "n_returned": 1,
+   "scorer": "golden4",
+   "mode": "lookup",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 1,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "rank": 1,
+     "n_gold": 1,
+     "n_returned": 1,
+     "n_correct": 1,
+     "counted": "f1",
+     "precision": 1.0,
+     "recall": 1.0,
+     "k": 1
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(rank=1, 1 returned, f1)"
+  },
+  {
+   "seq": 19,
+   "no": 1,
+   "id": "172",
+   "group": "C",
+   "category": "C4_IupacName",
+   "task": "q019_cC4_IupacName_no1",
+   "n_returned": 0,
+   "scorer": "golden4",
+   "mode": "lookup",
+   "graded": true,
+   "score": 0.0,
+   "passed": false,
+   "n_correct": 0,
+   "axes": {
+    "S": {
+     "score": 0.0,
+     "rank": null,
+     "n_gold": 1,
+     "n_returned": 0,
+     "n_correct": 0,
+     "counted": "f1",
+     "precision": 0.0,
+     "recall": 0.0,
+     "k": 1
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 0.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 0.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 0.0(rank=None, 0 returned, f1)"
+  },
+  {
+   "seq": 20,
+   "no": 1,
+   "id": "77",
+   "group": "C",
+   "category": "C5_TradeName",
+   "task": "q020_cC5_TradeName_no1",
+   "n_returned": 0,
+   "scorer": "golden4",
+   "mode": "lookup",
+   "graded": true,
+   "score": 0.0,
+   "passed": false,
+   "n_correct": 0,
+   "axes": {
+    "S": {
+     "score": 0.0,
+     "rank": null,
+     "n_gold": 1,
+     "n_returned": 0,
+     "n_correct": 0,
+     "counted": "f1",
+     "precision": 0.0,
+     "recall": 0.0,
+     "k": 1
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 0,
+     "reason": "run status=error"
+    }
+   },
+   "composition": {
+    "score": 0.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 0.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 0.0(rank=None, 0 returned, f1)"
+  },
+  {
+   "seq": 21,
+   "no": 1,
+   "id": "78",
+   "group": "C",
+   "category": "C6_Abbreviation",
+   "task": "q021_cC6_Abbreviation_no1",
+   "n_returned": 1,
+   "scorer": "golden4",
+   "mode": "lookup",
+   "graded": true,
+   "score": 100.0,
+   "passed": true,
+   "n_correct": 1,
+   "axes": {
+    "S": {
+     "score": 100.0,
+     "rank": 1,
+     "n_gold": 1,
+     "n_returned": 1,
+     "n_correct": 1,
+     "counted": "f1",
+     "precision": 1.0,
+     "recall": 1.0,
+     "k": 1
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 100.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 100.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 100.0(rank=1, 1 returned, f1)"
+  },
+  {
+   "seq": 22,
+   "no": 1,
+   "id": "186",
+   "group": "C",
+   "category": "C7_Alias",
+   "task": "q022_cC7_Alias_no1",
+   "n_returned": 0,
+   "scorer": "golden4",
+   "mode": "lookup",
+   "graded": true,
+   "score": 0.0,
+   "passed": false,
+   "n_correct": 0,
+   "axes": {
+    "S": {
+     "score": 0.0,
+     "rank": null,
+     "n_gold": 1,
+     "n_returned": 0,
+     "n_correct": 0,
+     "counted": "f1",
+     "precision": 0.0,
+     "recall": 0.0,
+     "k": 1
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 0,
+     "reason": "run status=error"
+    }
+   },
+   "composition": {
+    "score": 0.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 0.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 0.0(rank=None, 0 returned, f1)"
+  },
+  {
+   "seq": 23,
+   "no": 1,
+   "id": "67",
+   "group": "C",
+   "category": "C8_BatchCompare",
+   "task": "q023_cC8_BatchCompare_no1",
+   "n_returned": 2,
+   "scorer": "golden4",
+   "mode": "batch",
+   "graded": true,
+   "score": 80.0,
+   "passed": false,
+   "n_correct": 2,
+   "axes": {
+    "S": {
+     "score": 80.0,
+     "precision": 1.0,
+     "recall": 0.6667,
+     "n_gold": 3,
+     "n_returned": 2,
+     "n_correct": 2,
+     "counted": "f1"
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 80.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 80.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 80.0(P=1.00, R=0.6667, 2/2 of |gold|=3, f1)"
+  },
+  {
+   "seq": 24,
+   "no": 1,
+   "id": "8",
+   "group": "D",
+   "category": "D1_Property_Structure",
+   "task": "q024_cD1_Property_Structure_no1",
+   "n_returned": 0,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 0.0,
+   "passed": false,
+   "n_correct": 0,
+   "axes": {
+    "S": {
+     "score": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "n_gold": 38,
+     "n_returned": 0,
+     "n_correct": 0,
+     "counted": "f1",
+     "chance_precision": 0.0038
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 0,
+     "reason": "run status=error"
+    }
+   },
+   "composition": {
+    "score": 0.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 0.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 0.0(P=0.00, R=0.0000, 0/0 of |gold|=38, f1)"
+  },
+  {
+   "seq": 25,
+   "no": 1,
+   "id": "39",
+   "group": "D",
+   "category": "D2_Property_Reference",
+   "task": "q025_cD2_Property_Reference_no1",
+   "n_returned": 2074,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 23.19,
+   "passed": false,
+   "n_correct": 272,
+   "axes": {
+    "S": {
+     "score": 23.19,
+     "precision": 0.1311,
+     "recall": 1.0,
+     "n_gold": 272,
+     "n_returned": 2074,
+     "n_correct": 272,
+     "counted": "f1",
+     "chance_precision": 0.0272
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 23.19,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 23.19
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 23.19(P=0.13, R=1.0000, 272/2074 of |gold|=272, f1)"
+  },
+  {
+   "seq": 26,
+   "no": 1,
+   "id": "143",
+   "group": "D",
+   "category": "D3_Property_Structure_Reference",
+   "task": "q026_cD3_Property_Structure_Reference_no1",
+   "n_returned": 0,
+   "scorer": "golden4",
+   "mode": "set",
+   "graded": true,
+   "score": 0.0,
+   "passed": false,
+   "n_correct": 0,
+   "axes": {
+    "S": {
+     "score": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "n_gold": 77,
+     "n_returned": 0,
+     "n_correct": 0,
+     "counted": "f1",
+     "chance_precision": 0.0077
+    },
+    "R": {
+     "score": null,
+     "reason": "no claims authored for this question"
+    },
+    "L": {
+     "value": 1,
+     "reason": "no gate"
+    }
+   },
+   "composition": {
+    "score": 0.0,
+    "fn": "S+V+R",
+    "gate": null,
+    "used": [
+     {
+      "axis": "S",
+      "weight": 100.0,
+      "score": 0.0
+     }
+    ],
+    "renormalized": false,
+    "skipped": []
+   },
+   "toy_size": "10k",
+   "detail": "S 0.0(P=0.00, R=0.0000, 0/0 of |gold|=77, f1)"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "id": 34,
+ "group": "C",
+ "category": "C2_SmilesLookup",
+ "question": "I want to know the properties of the substance O(CC)CC.",
+ "seq": 17,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 14.9,
+ "answer": "The properties of the substance O(CC)CC (diethyl ether, SMILES: CCOCC) are as follows:\n\n- **Molecular Weight**: 74.07 g/mol\n- **Boiling Point**: 33.93 °C\n- **Melting Point**: -116.65 °C\n- **Density**: 0.72 g/cm³\n- **Vapor Pressure**: 0.93 atm\n- **LogP**: 1.00\n- **Water Solubility**: 0.52 mol/L\n- **Polar Surface Area**: 9.23 Å²\n- **Dipole Moment**: 1.37 Debye\n- **Critical Temperature**: 468.65 K\n- **Heat of Vaporization**: 26.78 kJ/mol\n- **Heat of Combustion**: 669.20 kcal/mol\n- **HOMO/LUMO**: -6.45 eV / -1.68 eV\n- **Ionization Potential**: 9.56 eV\n- **Polarizability**: 10.38 Å³\n- **H-bond Acceptors**: 1\n- **H-bond Donors**: 0\n- **Rotatable Bonds**: 2",
+ "reasoning": "",
+ "returned_ids": [
+  145051946
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.mol = 'O(CC)CC'::mol",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 3,
+  "queries": [
+   "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.smiles = 'O(CC)CC'",
+   "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.mol = 'O(CC)CC'::mol"
+  ]
+ }
+}

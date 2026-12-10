@@ -1,0 +1,23 @@
+{
+ "id": 34,
+ "group": "C",
+ "category": "C2_SmilesLookup",
+ "question": "I want to know the properties of the substance O(CC)CC.",
+ "seq": 17,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 1.69,
+ "answer": "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.smiles = 'O(CC)CC'",
+ "reasoning": "",
+ "returned_ids": [],
+ "n_returned": 0,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.smiles = 'O(CC)CC'",
+  "rowcount": 0,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

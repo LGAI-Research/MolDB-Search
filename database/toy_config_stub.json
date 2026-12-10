@@ -1,0 +1,9 @@
+{
+  "_comment": "Connection settings for the one-row schema stub built by ./build.sh stub. Use it to check that everything runs before attaching a real database. The credentials belong to a throwaway local container defined in docker-compose.yml.",
+  "host": "127.0.0.1",
+  "port": 55433,
+  "dbname": "moldb",
+  "user": "benchmark",
+  "password": "benchmark",
+  "search_path": "public"
+}

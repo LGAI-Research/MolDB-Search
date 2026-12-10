@@ -1,0 +1,48 @@
+{
+ "id": 38,
+ "group": "A",
+ "category": "A4_Ranking",
+ "question": "Find the 20 substances with the highest dipole moment among those with a boiling point of 200 oC or less.",
+ "seq": 4,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 29.08,
+ "answer": "The 20 substances with the highest dipole moment among those with a boiling point of 200 °C or less are:\n\n1. [126Ba] (id: 21667171, dm: 6.59 D)\n2. NC=CC(=O)F (id: 2277472, dm: 5.82 D)\n3. CCCC#CC#N (id: 98910768, dm: 5.52 D)\n4. COCC=CC#N (id: 858633, dm: 5.51 D)\n5. O=C1OCNO1 (id: 89104143, dm: 4.97 D)\n6. CC1C=CC(=O)O1 (id: 92203707, dm: 4.92 D)\n7. COOCC#N (id: 95352090, dm: 4.85 D)\n8. CP=CC#N (id: 17040686, dm: 4.82 D)\n9. N#CN1CO1 (id: 125545354, dm: 4.64 D)\n10. C[C@@H]1O[C@H]1C#N (id: 107370211, dm: 4.54 D)\n11. CC1(C)N=C1C#N (id: 3215107, dm: 4.50 D)\n12. C[C@H]1C[C@@H]1C#N (id: 36685440, dm: 4.38 D)\n13. [CH]=CC=C[N+](=O)[O-] (id: 96091388, dm: 4.38 D)\n14. CO[CH-]CC#N (id: 41802137, dm: 4.34 D)\n15. CC#CN=O (id: 1483393, dm: 4.32 D)\n16. CCC=C(O)C#N (id: 75730582, dm: 4.26 D)\n17. N#C[C@@H]1CC[C@H]1N (id: 23212327, dm: 4.24 D)\n18. C/C(C=O)=C/C=N (id: 112994357, dm: 4.21 D)\n19. C=C(C#N)N=CC=CC (id: 11321356, dm: 4.20 D)\n20. C[C@@H]1[O][Al][O]C1=O (id: 34229096, dm: 4.20 D)",
+ "reasoning": "",
+ "returned_ids": [
+  21667171,
+  2277472,
+  98910768,
+  858633,
+  89104143,
+  92203707,
+  95352090,
+  17040686,
+  125545354,
+  107370211,
+  3215107,
+  36685440,
+  96091388,
+  41802137,
+  1483393,
+  75730582,
+  23212327,
+  112994357,
+  11321356,
+  34229096
+ ],
+ "n_returned": 20,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.dm\nFROM molecules m\nJOIN molecule_properties_dense d ON m.id = d.molecule_id\nWHERE d.bp <= 200\nORDER BY d.dm DESC\nLIMIT 20",
+  "rowcount": 20,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 2,
+  "queries": [
+   "SELECT m.id, m.smiles, d.dm\nFROM molecules m\nJOIN molecule_properties_dense d ON m.id = d.molecule_id\nWHERE d.bp <= 200\nORDER BY d.dm DESC\nLIMIT 20"
+  ]
+ }
+}

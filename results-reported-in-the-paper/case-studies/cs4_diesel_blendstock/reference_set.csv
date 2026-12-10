@@ -1,0 +1,19 @@
+name,smiles,in_ceiling_set,recovered_turn1,recovered_after_turn2
+2-Nonanol,CCCCCCCC(C)O,yes,yes,yes
+Farnesane,CC(C)CCCC(C)CCCC(C)CC,yes,yes,yes
+n-Undecane,CCCCCCCCCCC,yes,yes,yes
+5-Ethyl-4-propylnonane,CCCC(CCC)C(CC)CCCC,yes,yes,yes
+Hexyl hexanoate,CCCCCC(=O)OCCCCCC,yes,yes,yes
+Methyl decanoate,CCCCCCCCCC(=O)OC,yes,yes,yes
+Dibutoxymethane,CCCCOCOCCCC,yes,no,yes
+4-Butoxyheptane,CCCC(CCC)OCCCC,yes,yes,yes
+Dipentyl ether,CCCCCOCCCCC,yes,yes,yes
+3-Undecene,CCC=CCCCCCCC,yes,yes,yes
+Ethyl geranyl ether,CCOCC=C(C)CCC=C(C)C,yes,yes,yes
+"2,7-Dimethylnonane",CC(C)CCCCC(C)CC,yes,yes,yes
+"2,4,6-Trimethyloctane",CC(C)CC(C)CC(C)CC,yes,yes,yes
+Tridecane,CCCCCCCCCCCCC,no,no,no
+cis-1-Methyl-2-pentylcyclopentane,CCCCCC1CCCC1C,yes,yes,yes
+4-Nonanone,CCCC(=O)CCCCC,yes,no,yes
+"3,7,11-Trimethyl-3-dodecanol",CCC(C)(O)CCCC(C)CCCC(C)C,no,no,no
+"Octadeca-6,9-diene",CCCCCC=CCC=CCCCCCCCC,yes,yes,yes

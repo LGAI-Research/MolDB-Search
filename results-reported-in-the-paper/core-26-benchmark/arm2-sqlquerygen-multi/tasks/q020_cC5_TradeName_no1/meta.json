@@ -1,0 +1,31 @@
+{
+ "id": 77,
+ "group": "C",
+ "category": "C5_TradeName",
+ "question": "Find Aspirin.",
+ "seq": 20,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 4.48,
+ "answer": "The molecule Aspirin is represented by the ID 56483054 (SMILES: CC(=O)Oc1ccccc1C(=O)O).",
+ "reasoning": "",
+ "returned_ids": [
+  33243722,
+  56483054
+ ],
+ "n_returned": 2,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> 'CC(=O)Oc1ccccc1C(=O)O'::mol",
+  "rowcount": 2,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 3,
+  "queries": [
+   "SELECT m.id, m.smiles WHERE m.mol @> 'CC(=O)Oc1ccccc1C(=O)O'::mol",
+   "SELECT m.id, m.smiles FROM molecules m WHERE m.mol @> 'CC(=O)Oc1ccccc1C(=O)O'::mol"
+  ]
+ }
+}

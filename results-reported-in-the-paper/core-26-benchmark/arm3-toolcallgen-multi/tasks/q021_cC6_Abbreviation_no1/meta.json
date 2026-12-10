@@ -1,0 +1,49 @@
+{
+ "id": 78,
+ "group": "C",
+ "category": "C6_Abbreviation",
+ "question": "Find EtOH.",
+ "seq": 21,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 13.65,
+ "answer": "EtOH (エタノール) がデータベースに見つかりました。以下にその予測特性をまとめます。\n\n### エタノール (Ethanol)\n- **ID**: 118092929\n- **CAS番号**: 64-17-5\n- **分子量**: 46.04 g/mol\n- **沸点**: 71.16 °C\n- **融点**: -128.24 °C\n- **密度**: 0.78 g/cm³\n- **LogP**: -0.62\n- **水溶性**: 8.28 mol/L\n- **pKa**: 15.39\n\n※ これらの値は AI モデル (EXAONE Discovery UMD v2.1) による予測値であり、実測値ではありません。\n\n### Conditions\n| label | requested condition | applied condition | basis |\n| --- | --- | --- | --- |\n| (as stated) | Find EtOH | SMILES: CCO | EtOH をエタノールとして解決し、その構造で検索しました。 |",
+ "reasoning": "",
+ "returned_ids": [
+  118092929
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "tool_name": "lookup_molecule",
+  "tool_input": {
+   "smiles": "CCO"
+  },
+  "sql": null,
+  "system": "ref-toolcallgen-multi",
+  "prompt_sha256": "2e465366f7da30a9",
+  "src_sha256": "cf8b6120b275",
+  "trace": [
+   {
+    "turn": 1,
+    "tool": "resolve_molecule_name",
+    "input": {
+     "name": "ethanol"
+    }
+   },
+   {
+    "turn": 2,
+    "tool": "lookup_molecule",
+    "input": {
+     "smiles": "CCO"
+    }
+   }
+  ],
+  "turns": 3,
+  "calls": [
+   "resolve_molecule_name",
+   "lookup_molecule"
+  ]
+ }
+}

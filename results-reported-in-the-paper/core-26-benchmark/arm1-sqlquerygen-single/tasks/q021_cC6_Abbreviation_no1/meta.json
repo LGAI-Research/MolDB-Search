@@ -1,0 +1,25 @@
+{
+ "id": 78,
+ "group": "C",
+ "category": "C6_Abbreviation",
+ "question": "Find EtOH.",
+ "seq": 21,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 0.85,
+ "answer": "SELECT m.id, m.smiles FROM molecules m WHERE m.smiles = 'CCO'",
+ "reasoning": "",
+ "returned_ids": [
+  118092929
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles FROM molecules m WHERE m.smiles = 'CCO'",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

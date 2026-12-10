@@ -1,0 +1,12 @@
+name,smiles,in_ceiling_set,recovered
+lauric acid,CCCCCCCCCCCC(=O)O,yes,yes
+1-hexadecanol,CCCCCCCCCCCCCCCCO,yes,yes
+n-docosane (C22),CCCCCCCCCCCCCCCCCCCCCC,yes,yes
+n-tetracosane (C24),CCCCCCCCCCCCCCCCCCCCCCCC,yes,yes
+myristic acid,CCCCCCCCCCCCCC(=O)O,yes,yes
+n-hexacosane (C26),CCCCCCCCCCCCCCCCCCCCCCCCCC,yes,yes
+1-octadecanol,CCCCCCCCCCCCCCCCCCO,yes,yes
+palmitic acid,CCCCCCCCCCCCCCCC(=O)O,yes,yes
+n-octacosane (C28),CCCCCCCCCCCCCCCCCCCCCCCCCCCC,yes,yes
+n-triacontane (C30),CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC,yes,yes
+stearic acid,CCCCCCCCCCCCCCCCCC(=O)O,yes,yes

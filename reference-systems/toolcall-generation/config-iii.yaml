@@ -1,0 +1,24 @@
+# Configuration (iii) -- the LLM emits tool-call JSON and a deterministic harness runs it.
+# It uses the same tools as the proposed agent with no correction loop: `correction.py` is
+# not used, so nothing forces a retry and nothing classifies severity.
+#
+# The prompt is not set here: this configuration calls
+# `build_system_prompt(tool_specs(), cot=False)`.
+
+model:
+  model_id: google/gemma-4-31B-it
+  backend: api                      # reuse an already-running vLLM server
+  api_base: http://127.0.0.1:8000/v1
+  api_key: null
+  revision: null
+  offline: true
+  quantize: null
+  cuda_devices: [0, 1, 2, 3]
+
+run:
+  max_turns: 12
+  max_new_tokens: 2048
+  # Injected by the harness into every tool whose function declares a `seed` parameter. It
+  # fixes the row order the search tools return, and is sent as the sampling seed of the
+  # calls that go to the auxiliary model. The main loop's own LLM calls carry no seed.
+  seed: 42

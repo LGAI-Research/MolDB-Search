@@ -1,0 +1,9 @@
+Turn 1 -- the request as written
+================================
+
+I am looking for a pure compound to blend into petroleum diesel at 20-30 vol % for compression-ignition (diesel) engines. It must boil at or below 338 C, have a flash point of at least 52 C, melt below 0 C, dissolve in water at less than 20 g/L, and have a cetane number of at least 40, a lower heating value of at least 25 MJ/kg and a yield sooting index below 200. Leave out carboxylic acids and acidic phenolics, and keep to molecules built only from carbon, hydrogen, nitrogen, oxygen and sulfur. It must dissolve in diesel fuel, be compatible with fuel-system elastomers, be outside OSHA category 1 and 2 for acute toxicity, carcinogenicity and reproductive toxicity, and be both less water-soluble and less anaerobically biodegradable than MTBE. Please flag any compounds that can form peroxides on storage, and tell me which of my requirements you were not able to apply.
+
+Turn 2 -- the user's follow-up
+==============================
+
+The logP >= 3 condition you applied is reasonable, but it is too strict. Please use logP >= 2 instead.

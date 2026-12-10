@@ -1,0 +1,29 @@
+{
+ "id": 32,
+ "group": "C",
+ "category": "C1_CasLookup",
+ "question": "Find the substance registered under CAS number 71-43-2.",
+ "seq": 16,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 3.27,
+ "answer": "The substance registered under CAS number 71-43-2 is benzene (SMILES: c1ccccc1).",
+ "reasoning": "",
+ "returned_ids": [
+  38898507
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.cas_id = '71-43-2'",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 2,
+  "queries": [
+   "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.cas_id = '71-43-2'"
+  ]
+ }
+}

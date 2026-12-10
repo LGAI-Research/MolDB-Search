@@ -1,0 +1,23 @@
+{
+ "id": 8,
+ "group": "D",
+ "category": "D1_Property_Structure",
+ "question": "Find all substances with a melting point below 25 C; a lower flammability limit above 50 degrees C; no bromine or iodine; containing either a ketone or an aldehyde and no thiol.",
+ "seq": 24,
+ "status": "error",
+ "error": "DataException: could not create molecule from SMILES '[#16;!$(S(=O)=O),!$(S(=O)),!$(S-)]'\nLINE 8:   AND NOT (m.mol @> '[#16;!$(S(=O)=O),!$(S(=O)),!$(S-)]'::qm...\n                            ^",
+ "elapsed_sec": 6.38,
+ "answer": "SELECT m.id, m.smiles, d.mp, d.lf\nFROM molecules m\nJOIN molecule_properties_dense d ON m.id = d.molecule_id\nWHERE d.mp < 25\n  AND d.lf > 50\n  AND NOT (m.mol @> '[#35]'::qmol OR m.mol @> '[#53]'::qmol)\n  AND (m.mol @> '[#6][CX3](=O)[#6]'::qmol OR m.mol @> '[CX3H1](=O)[#6]'::qmol)\n  AND NOT (m.mol @> '[#16;!$(S(=O)=O),!$(S(=O)),!$(S-)]'::qmol)",
+ "reasoning": "",
+ "returned_ids": [],
+ "n_returned": 0,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "unparseable",
+  "sql": "SELECT m.id, m.smiles, d.mp, d.lf\nFROM molecules m\nJOIN molecule_properties_dense d ON m.id = d.molecule_id\nWHERE d.mp < 25\n  AND d.lf > 50\n  AND NOT (m.mol @> '[#35]'::qmol OR m.mol @> '[#53]'::qmol)\n  AND (m.mol @> '[#6][CX3](=O)[#6]'::qmol OR m.mol @> '[CX3H1](=O)[#6]'::qmol)\n  AND NOT (m.mol @> '[#16;!$(S(=O)=O),!$(S(=O)),!$(S-)]'::qmol)",
+  "rowcount": null,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

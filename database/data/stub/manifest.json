@@ -1,0 +1,6 @@
+{
+  "molecules": 1,
+  "purpose": "schema stub",
+  "note": "One row, so the agent can be started and every component checked end to end before a real database is attached. It carries no real values: every property is masked with the placeholder -1 and every *_std column is left empty. -1 is not a measurement -- it marks a value this package does not carry. The SMILES column holds the literal text 'SMILES', which does not parse as a structure, so the build leaves mol and mfp2 empty for this row and structure search returns nothing; that is expected. Replace this with your own data using the same schema (schema.sql) to run the agent against a real database.",
+  "why": "The databases the paper used are not published: their property values are predictions from a model the organisation behind this work develops (named in the paper's Competing interests). This one-row stub ships in their place so the code can be run end to end."
+}

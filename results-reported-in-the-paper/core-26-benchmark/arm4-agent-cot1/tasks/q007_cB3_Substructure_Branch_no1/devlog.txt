@@ -1,0 +1,373 @@
+========================================================================
+DEVELOPER TRACE - raw LLM input  |  agent  |  2026-11-15 12:38:03
+========================================================================
+model call: pipe(text=self.messages, generate_kwargs=...)
+Chat arguments (all of them; None means the value resolved from config/pipe):
+  - generation : max_new_tokens=2048, temperature=0.0
+  - loop       : max_steps=12, max_corrections=5, verbose=False
+  - checks     : ground_check=True, ground_retry=False
+  - output     : append_result_list=True, result_format='random', inject_smiles=True
+  - input      : max_smiles_rows=20
+  - logging    : reasoning=always on (the model writes a thought next to its action JSON), cot=True (upfront plan-then-act turn, opt-in experiment)
+  - model/tools: model_name='gemma-4-31B-it-w0q007', specs=11, system_base=<default>
+messages: 11 (1 system prompt excluded, 10 recorded below; nothing truncated)
+
+config file: <repo>/config/agent_config.yaml
+config values (agent_config.yaml, the ones actually in use):
+  - model.cuda_devices        : [0, 1]
+  - model.prediction_model    : EXAONE Discovery UMD v2.1  (resolved for agent)
+  - search.max_results        : 100000
+  - scale.mode                : 'auto'  -> active profile: exhaustive (auto: ~10,000 rows vs threshold 1,000,000)
+  - llm_input.max_smiles_rows : 20
+  - answer.inject_smiles      : True
+  - answer.applied_conditions : True
+  - answer.result_list_format : random
+
+────────────────────────────────────────────────────────────────────────
+[1] role=user  (48 chars)  ⏱ 0m  0s
+────────────────────────────────────────────────────────────────────────
+Find substances that contain a tert-butyl group.
+
+────────────────────────────────────────────────────────────────────────
+[2] role=assistant  (1287 chars)  ⏱ 0m 12s (+12s)
+────────────────────────────────────────────────────────────────────────
+To find substances containing a tert-butyl group, I will follow this plan:
+
+1.  **Identify the structural requirement**: The user is looking for molecules containing a tert-butyl group (a quaternary carbon attached to three methyl groups and one other atom).
+2.  **Determine the search strategy**:
+    *   Since "tert-butyl" is a common chemical group, I will first try to use the `group` field in `structure_filters` with the name "tert-butyl".
+    *   If the group name is not recognized by the database catalog, I will use `build_substructure_query` with `mode="describe"` to generate a precise SMARTS pattern for a tert-butyl group (e.g., `CC(C)(C)C`).
+    *   I will then use `search_molecules` with this structural filter to find matching substances.
+3.  **Handle the results**:
+    *   If the search returns a large number of results, I will summarize a representative subset as per the tool's limits.
+    *   If no results are found, I will try to relax the search or verify the SMARTS pattern.
+4.  **Final Answer**: I will present the found substances in a table including their IDs and a summary of their features, and include the required "Conditions" table to document how the "tert-butyl" requirement was applied.
+
+I will begin by attempting the search using the group name.
+
+────────────────────────────────────────────────────────────────────────
+[3] role=user  (390 chars)  ⏱ 0m 12s (+0s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "plan_received": true,
+  "_directive": "Good — that was your upfront plan, recorded. Do not repeat or restate it. Now begin executing it: output your first action as the single JSON described in the tool-use rules above ({\"tool_use\": {...}} or {\"clarify\": {...}}). If, having planned it out, no tool is actually needed for this question, give the final answer now instead."
+}
+
+────────────────────────────────────────────────────────────────────────
+[4] role=assistant  (294 chars)  ⏱ 0m 15s (+3s)
+────────────────────────────────────────────────────────────────────────
+{
+  "thought": "I will first try to search for the 'tert-butyl' group using the 'group' field in structure_filters, as it is a common chemical name and may be recognized by the database catalog.",
+  "tool_use": {
+    "name": "search_molecules",
+    "input": {
+      "structure_filters": [
+        {
+          "group": "tert-butyl"
+        }
+      ]
+    }
+  }
+}
+
+────────────────────────────────────────────────────────────────────────
+[5] role=user  (521 chars)  ⏱ 0m 15s (+0s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "error": "SearchError: No search conditions. At least one of property/structure/similarity is required (to prevent a full scan of 110M rows). You cannot search by count conditions alone, so specify property/functional-group conditions together. The condition(s) you provided did not compile, so none were left: [unknown functional group] tert-butyl. (specify SMARTS directly)",
+  "_directive": "The tool call failed. Fix the input and try again. If it is unclear what is needed, ask the user back (clarify)."
+}
+
+────────────────────────────────────────────────────────────────────────
+[6] role=assistant  (449 chars)  ⏱ 0m 20s (+5s)
+────────────────────────────────────────────────────────────────────────
+{
+  "thought": "The group name 'tert-butyl' was not recognized by the database catalog. I will now use build_substructure_query with mode='describe' to generate a validated SMARTS pattern for a tert-butyl group (a carbon atom bonded to three methyl groups and one other atom).",
+  "tool_use": {
+    "name": "build_substructure_query",
+    "input": {
+      "description": "a tert-butyl group: a quaternary carbon atom bonded to three methyl groups",
+      "mode": "describe"
+    }
+  }
+}
+
+────────────────────────────────────────────────────────────────────────
+[7] role=user  (5398 chars)  ⏱ 1m 13s (+54s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "status": "ok",
+  "passes": 2,
+  "route": "sub_llm_2pass",
+  "smarts": "[CH3][C&D4]([CH3])[CH3]",
+  "rdkit_check": [
+    {
+      "smiles": "CC(C)(C)C",
+      "matches": true
+    },
+    {
+      "smiles": "CC(C)(C)Cl",
+      "matches": true
+    },
+    {
+      "smiles": "CC(C)(C)O",
+      "matches": true
+    },
+    {
+      "smiles": "CC(C)(C)CC",
+      "matches": true
+    },
+    {
+      "smiles": "CC(C)(C)C1CCCCC1",
+      "matches": true
+    },
+    {
+      "smiles": "CC(C)C",
+      "matches": false
+    },
+    {
+      "smiles": "CCC(C)C",
+      "matches": false
+    },
+    {
+      "smiles": "CC(C)(C)C=O",
+      "matches": true
+    },
+    {
+      "smiles": "CC(C)(CC)C",
+      "matches": true
+    },
+    {
+      "smiles": "CC(C)(CCC)C",
+      "matches": true
+    }
+  ],
+  "changed_after_rdkit": false,
+  "smarts_pass1": "[CH3][C&D4]([CH3])[CH3]",
+  "work2": "The RDKit results show that `[CH3][C&D4]([CH3])[CH3]` matched `CC(C)(C)C` (isobutane), which means the central carbon in isobutane is being treated as `D4` (likely counting the implicit hydrogen as a connection in some contexts, or the SMARTS logic is matching the methyls and the central carbon is simply satisfying the connectivity requirements). However, more importantly, it matched `CC(C)(CC)C` and `CC(C)(CCC)C`, which only have two methyl groups attached to the quaternary carbon, not three. This is because the SMARTS `[CH3][C&D4]([CH3])[CH3]` only requires *at least* three methyls to be attached to a `D4` carbon, but it does not prevent the fourth bond from also being a methyl (which is fine) or the methyls from being part of a larger structure. Wait, the failure is that it matched molecules with only two methyls? No, `CC(C)(CC)C` has methyls at positions 1, 3, and 5. Let's re-examine: `CC(C)(CC)C` is 2,2-dimethylbutane. The central carbon (C2) is bonded to C1(methyl), C3(methyl), C4(ethyl), and C5(methyl). It actually has three methyls.\n\nThe real issue is that `CC(C)(C)C` (isobutane) matched. In isobutane, the central carbon is bonded to three methyls and one hydrogen. `D4` means 4 non-hydrogen neighbors. Therefore, `CC(C)(C)C` should NOT match `[C&D4]`. The fact that it did suggests a misunderstanding of how RDKit handles `D` or the specific molecule. Actually, in `CC(C)(C)C`, the central carbon is `D3`. If RDKit matched it, the `D4` constraint was ignored or the molecule was interpreted differently.\n\nTo strictly ensure a quaternary carbon (4 non-H neighbors) bonded to exactly three methyls, we must ensure the fourth neighbor is NOT a methyl. But the prompt asks for a tert-butyl group, which is a quaternary carbon bonded to three methyls; the fourth bond can be anything (including a fourth methyl, as in 2,2-dimethylpropane/neopentane, though neopentane is usually seen as a tert-butyl group attached to a methyl).\n\nThe failure `CC(C)(C)C` matching `[C&D4]` is the key. To fix this and ensure the central carbon is quaternary (4 non-H neighbors), the SMARTS `[C&D4]` is correct, but we must ensure the methyls are distinct.\n\nFINAL: [CH3][C&D4]([CH3])[CH3]",
+  "valid": true,
+  "work": "Step 1:\n1. Central carbon: element C, aliphatic, hydrogens 0, connections (non-H) 4, ring OPEN, charge OPEN.\n2. Methyl carbon A: element C, aliphatic, hydrogens 3, connections (non-H) 1, ring OPEN, charge OPEN.\n3. Methyl carbon B: element C, aliphatic, hydrogens 3, connections (non-H) 1, ring OPEN, charge OPEN.\n4. Methyl carbon C: element C, aliphatic, hydrogens 3, connections (non-H) 1, ring OPEN, charge OPEN.\nBonds:\n1-2: single, ring OPEN.\n1-3: single, ring OPEN.\n1-4: single, ring OPEN.\n\nStep 2:\n1. [C&D4]\n2. [CH3]\n3. [CH3]\n4. [CH3]\nBonds: -\n\nStep 3:\nAssemble: [CH3][C&D4]([CH3])[CH3]\nPrimitives: [CH3], [C&D4], -, ([CH3]), [CH3]\n\nStep 4:\n4a. Must match:\n- CC(C)(C)C (isobutane)\n- CC(C)(C)Cl (tert-butyl chloride)\n- CC(C)(C)O (tert-butanol)\n- CC(C)(C)CC (2,2-dimethylbutane)\n- CC(C)(C)C1CCCCC1 (tert-butylcyclohexane)\n\n4b. Must not match:\n- For [C&D4]: CC(C)C (isobutane is D3 at center, but we need D4 for a tert-butyl group attached to something else, or D3 if it's the end of the chain. Wait, a tert-butyl group is defined as a quaternary carbon bonded to three methyls. The quaternary carbon must have 4 non-H neighbors).\n  - CC(C)C (isobutane): The central carbon is D3.\n  - CCC(C)C (isopentane): The carbon with two methyls is D3.\n- For [CH3]:\n  - CC(C)(C)C=O (pivalaldehyde): Matches.\n  - CC(C)(C)C (isobutane): Matches.\n  - CC(C)(C)C (Wait, if I use [CH3], then CC(C)(C)C matches because the central C is D3. The prompt asks for a \"quaternary carbon atom bonded to three methyl groups\". A quaternary carbon by definition has 4 non-H bonds).\n  - CC(C)(C)C (isobutane): Central C is D3. No match.\n  - CC(C)(C)C1CCCCC1: Central C is D4. Match.\n  - CC(C)(C)C: If we change a methyl to something else: CC(C)(CC)C (2,2-dimethylbutane). The central C is D4, but it has only two [CH3] groups. No match.\n  - CC(C)(CCC)C: Central C is D4, but only two [CH3]. No match.\n\nStep 5:\n- CC(C)(C)C: [CH3] (C2), [C&D4] (C1 - No, C1 is D3). No match.\n- CC(C)(C)Cl: [CH3] (C2), [C&D4] (C1 - Yes, D4), [CH3] (C3), [CH3] (C4). Match.\n- CC(C)(C)O: Match.\n- CC(C)(C)CC: Match.\n- CC(C)(C)C1CCCCC1: Match.\n- CC(C)C: [C&D4] fails. No match.\n- CC(C)(CC)C: Only two [CH3] attached to [C&D4]. No match.\n\nFINAL: [CH3][C&D4]([CH3])[CH3]",
+  "note": "'smarts' was written by a separate model that saw only this one description, then checked against its own test molecules with RDKit ('rdkit_check'). Read the check before you use it: a pattern that matches none of them is wrong even though it parses."
+}
+
+────────────────────────────────────────────────────────────────────────
+[8] role=assistant  (523 chars)  ⏱ 1m 20s (+7s)
+────────────────────────────────────────────────────────────────────────
+{
+  "thought": "The `build_substructure_query` tool provided a validated SMARTS pattern `[CH3][C&D4]([CH3])[CH3]` for a tert-butyl group. This pattern requires a quaternary carbon (4 non-hydrogen neighbors) bonded to at least three methyl groups, which correctly identifies a tert-butyl group attached to another atom. I will now use this SMARTS in `search_molecules` to find substances containing this group.",
+  "tool_use": {
+    "name": "search_molecules",
+    "input": {
+      "structure_filters": [
+        {
+          "smarts": "[CH3][C&D4]([CH3])[CH3]"
+        }
+      ]
+    }
+  }
+}
+
+────────────────────────────────────────────────────────────────────────
+[9] role=user  (3813 chars)  ⏱ 1m 21s (+1s)
+────────────────────────────────────────────────────────────────────────
+tool_result:
+{
+  "status": "ok",
+  "result_scope": "complete",
+  "rowcount": 465,
+  "truncated": false,
+  "results": [
+    {
+      "id": 551861,
+      "smiles": "CC(C)(C)N(CCO)CCO",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 566917,
+      "smiles": "CC(C)(C)C1=CC(=Nc2ccccc2Sc2ccccc2N=C2C=C(C(C)(C)C)C=C(C(C)(C)C)C2=O)C(=O)C(C(C)(C)C)=C1",
+      "[CH3][C&D4]([CH3])[CH3] count": 4
+    },
+    {
+      "id": 617787,
+      "smiles": "CCC(CS(=O)(=O)C(C)(C)C)N1C(=O)[C@@H](CN(C(=O)O)C(C)(C)C)O[C@H](c2cccc(Cl)c2)[C@H]1c1ccc(Cl)cc1",
+      "[CH3][C&D4]([CH3])[CH3] count": 2
+    },
+    {
+      "id": 662959,
+      "smiles": "COc1ccc(-c2cc(C(C)(C)C)ccc2C)cc1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 870210,
+      "smiles": "CC(C)[C@](C)(NC(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)NC(CC1CCC1)C(=O)C(N)=O)C2(C)C)C(C)(C)C)C(=O)OCc1ccccc1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 925466,
+      "smiles": "CC(C)(C)OC(=O)NC1(CNCc2ccccc2)CCC1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 983859,
+      "smiles": "C[C@H]1C[C@]2(CCCN(C(=O)OC(C)(C)C)C2)C(=O)O1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 1137519,
+      "smiles": "CCCCCCCN(C(=O)C(NC(=O)OC(C)(C)C)C(C)CC)C(C(=O)NCC(=O)OC)c1ccc(O)cc1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 1153794,
+      "smiles": "C/C=C/[C@H]1C[C@@H](C(C)(C)C)CCO1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 1507056,
+      "smiles": "Cn1cccc1CNCCS(=O)C(C)(C)C",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 1788318,
+      "smiles": "CC(C)(C)c1cc(C(=O)N2CCNC(=O)C2(C)C)c(NC(=O)Nc2cccc(-c3ccc(OCCCc4ccccn4)nc3)c2)s1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 1907909,
+      "smiles": "CCc1ccc(C)cc1-c1ccccc1N1c2cc(C(C)(C)C)cc3c2B2c4c(cccc4C(C)(c4ccccc4)c4cccc1c42)N3c1ccccc1-c1cc(C)ccn1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 2044298,
+      "smiles": "CC(C)(C)OC(=O)NC1(c2nc3ccc(-c4ccc(-c5ccc6c(c5)OCCc5[nH]c([C@@H]7CCCN7C(=O)OC(C)(C)C)nc5-6)cc4)cc3[nH]2)CCCCC1",
+      "[CH3][C&D4]([CH3])[CH3] count": 2
+    },
+    {
+      "id": 2126710,
+      "smiles": "CC(C)CCNC(=O)Cc1cn(C(C)(C)C)nn1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 2126725,
+      "smiles": "CC(C)CC(N)OC1CCC2CC(CC(C)(C)C(CC(C)OCCOc3ccc(C4CCCCC4)cc3)C(C)(C)C)CCC2C1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 2163532,
+      "smiles": "CC(C)(C)C(C(=O)O)C(=O)N(CCC#N)c1ccccc1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 2163559,
+      "smiles": "COc1cc2c(c(OC)c1)C(=O)O[C@H]([C@@H](C)[C@H](O[Si](C)(C)C(C)(C)C)[C@H](C)CC=CCN=[N+]=[N-])CC=CC[C@H](C)[C@H](O[Si](C)(C)C(C)(C)C)C2",
+      "[CH3][C&D4]([CH3])[CH3] count": 2
+    },
+    {
+      "id": 2174754,
+      "smiles": "CC(C)(C)NCC1CCOC1c1ccc(Br)cn1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 2177159,
+      "smiles": "CC(C)(C)OC(=O)C1(C)CCN(C(=O)C2CCN(c3ccc(C4CCC(=O)NC4=O)cc3)CC2)CC1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    },
+    {
+      "id": 2456574,
+      "smiles": "COc1ccc(-c2ccc(C3(CC(=O)OC(C)(C)C)CCN(C(=O)OCC4c5ccccc5-c5ccccc54)CCS3(=O)=O)s2)cc1",
+      "[CH3][C&D4]([CH3])[CH3] count": 1
+    }
+  ],
+  "units": {},
+  "notes": [
+    "The match count for the requested structure conditions (include/exclude/OR) is shown as a '... count' column in each result. Exclude conditions should be 0 (filter verification), and OR conditions show which side matched."
+  ],
+  "warnings": [],
+  "caveat": "All property values are predictions from an AI model (EXAONE Discovery UMD v2.1). *_std is the prediction uncertainty; the more a value is an outlier in the distribution, the lower its reliability may be.",
+  "sql": "SELECT m.id, m.smiles\nFROM molecules m\nWHERE m.mol @> %s::qmol\nORDER BY m.id\nLIMIT 100001",
+  "shown_to_you": 20,
+  "total_found": 465,
+  "_results_note": "465 substances match the conditions in total, and the first 20 of them - in the order the result came back - are passed here in detail as a preview (SMILES included). The remaining 445 were not passed to you. When answering, state the total first in the form 'Found 465 in total, and summarizing 20 of them...', and cover only the 20 received here in the detailed summary/table (do not guess or fill unreceived molecules with placeholders)."
+}
+
+────────────────────────────────────────────────────────────────────────
+[10] role=assistant  (1765 chars)  ⏱ 1m 48s (+27s)
+────────────────────────────────────────────────────────────────────────
+Found 465 substances in total containing a tert-butyl group, and summarizing 20 of them:
+
+| ID | Summary |
+| :--- | :--- |
+| 551861 | Contains 1 tert-butyl group attached to a nitrogen atom. |
+| 566917 | A complex molecule containing 4 tert-butyl groups. |
+| 617787 | Contains 2 tert-butyl groups. |
+| 662959 | Contains 1 tert-butyl group on an aromatic ring. |
+| 870210 | Contains 1 tert-butyl group. |
+| 925466 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. |
+| 983859 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. |
+| 1137519 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. |
+| 1153794 | Contains 1 tert-butyl group. |
+| 1507056 | Contains 1 tert-butyl group attached to a sulfoxide. |
+| 1788318 | Contains 1 tert-butyl group on an aromatic ring. |
+| 1907909 | Contains 1 tert-butyl group. |
+| 2044298 | Contains 2 tert-butyl groups, including one in a Boc group. |
+| 2126710 | Contains 1 tert-butyl group attached to a triazole ring. |
+| 2126725 | Contains 1 tert-butyl group. |
+| 2163532 | Contains 1 tert-butyl group. |
+| 2163559 | Contains 2 tert-butyl groups as part of silyl protecting groups. |
+| 2174754 | Contains 1 tert-butyl group attached to an amine. |
+| 2177159 | Contains 1 tert-butyl group as part of an ester. |
+| 2456574 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. |
+
+Note: All structural identifications are based on the provided SMARTS pattern.
+
+**Conditions**
+| label | requested condition | applied condition | basis |
+| :--- | :--- | :--- | :--- |
+| (reinterpreted) | contain a tert-butyl group | SMARTS `[CH3][C&D4]([CH3])[CH3]` | The group name "tert-butyl" was not in the catalog; a SMARTS pattern for a quaternary carbon bonded to three methyls was used. |
+
+────────────────────────────────────────────────────────────────────────
+[10*] role=harness  (3897 chars)  <- harness-revised (virtual role; not in messages · what the user/history sees · 20 SMILES injected)
+────────────────────────────────────────────────────────────────────────
+Found 465 substances in total containing a tert-butyl group, and summarizing 20 of them:
+
+| ID | Summary | SMILES |
+| --- | --- | --- |
+| 551861 | Contains 1 tert-butyl group attached to a nitrogen atom. | CC(C)(C)N(CCO)CCO |
+| 566917 | A complex molecule containing 4 tert-butyl groups. | CC(C)(C)C1=CC(=Nc2ccccc2Sc2ccccc2N=C2C=C(C(C)(C)C)C=C(C(C)(C)C)C2=O)C(=O)C(C(C)(C)C)=C1 |
+| 617787 | Contains 2 tert-butyl groups. | CCC(CS(=O)(=O)C(C)(C)C)N1C(=O)[C@@H](CN(C(=O)O)C(C)(C)C)O[C@H](c2cccc(Cl)c2)[C@H]1c1ccc(Cl)cc1 |
+| 662959 | Contains 1 tert-butyl group on an aromatic ring. | COc1ccc(-c2cc(C(C)(C)C)ccc2C)cc1 |
+| 870210 | Contains 1 tert-butyl group. | CC(C)[C@](C)(NC(=O)N[C@H](C(=O)N1C[C@H]2[C@@H]([C@H]1C(=O)NC(CC1CCC1)C(=O)C(N)=O)C2(C)C)C(C)(C)C)C(=O)OCc1ccccc1 |
+| 925466 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. | CC(C)(C)OC(=O)NC1(CNCc2ccccc2)CCC1 |
+| 983859 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. | C[C@H]1C[C@]2(CCCN(C(=O)OC(C)(C)C)C2)C(=O)O1 |
+| 1137519 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. | CCCCCCCN(C(=O)C(NC(=O)OC(C)(C)C)C(C)CC)C(C(=O)NCC(=O)OC)c1ccc(O)cc1 |
+| 1153794 | Contains 1 tert-butyl group. | C/C=C/[C@H]1C[C@@H](C(C)(C)C)CCO1 |
+| 1507056 | Contains 1 tert-butyl group attached to a sulfoxide. | Cn1cccc1CNCCS(=O)C(C)(C)C |
+| 1788318 | Contains 1 tert-butyl group on an aromatic ring. | CC(C)(C)c1cc(C(=O)N2CCNC(=O)C2(C)C)c(NC(=O)Nc2cccc(-c3ccc(OCCCc4ccccn4)nc3)c2)s1 |
+| 1907909 | Contains 1 tert-butyl group. | CCc1ccc(C)cc1-c1ccccc1N1c2cc(C(C)(C)C)cc3c2B2c4c(cccc4C(C)(c4ccccc4)c4cccc1c42)N3c1ccccc1-c1cc(C)ccn1 |
+| 2044298 | Contains 2 tert-butyl groups, including one in a Boc group. | CC(C)(C)OC(=O)NC1(c2nc3ccc(-c4ccc(-c5ccc6c(c5)OCCc5[nH]c([C@@H]7CCCN7C(=O)OC(C)(C)C)nc5-6)cc4)cc3[nH]2)CCCCC1 |
+| 2126710 | Contains 1 tert-butyl group attached to a triazole ring. | CC(C)CCNC(=O)Cc1cn(C(C)(C)C)nn1 |
+| 2126725 | Contains 1 tert-butyl group. | CC(C)CC(N)OC1CCC2CC(CC(C)(C)C(CC(C)OCCOc3ccc(C4CCCCC4)cc3)C(C)(C)C)CCC2C1 |
+| 2163532 | Contains 1 tert-butyl group. | CC(C)(C)C(C(=O)O)C(=O)N(CCC#N)c1ccccc1 |
+| 2163559 | Contains 2 tert-butyl groups as part of silyl protecting groups. | COc1cc2c(c(OC)c1)C(=O)O[C@H]([C@@H](C)[C@H](O[Si](C)(C)C(C)(C)C)[C@H](C)CC=CCN=[N+]=[N-])CC=CC[C@H](C)[C@H](O[Si](C)(C)C(C)(C)C)C2 |
+| 2174754 | Contains 1 tert-butyl group attached to an amine. | CC(C)(C)NCC1CCOC1c1ccc(Br)cn1 |
+| 2177159 | Contains 1 tert-butyl group as part of an ester. | CC(C)(C)OC(=O)C1(C)CCN(C(=O)C2CCN(c3ccc(C4CCC(=O)NC4=O)cc3)CC2)CC1 |
+| 2456574 | Contains 1 tert-butyl group as part of a carbamate (Boc) group. | COc1ccc(-c2ccc(C3(CC(=O)OC(C)(C)C)CCN(C(=O)OCC4c5ccccc5-c5ccccc54)CCS3(=O)=O)s2)cc1 |
+
+Note: All structural identifications are based on the provided SMARTS pattern.
+
+**Conditions**
+| label | requested condition | applied condition | basis |
+| :--- | :--- | :--- | :--- |
+| (reinterpreted) | contain a tert-butyl group | SMARTS `[CH3][C&D4]([CH3])[CH3]` | The group name "tert-butyl" was not in the catalog; a SMARTS pattern for a quaternary carbon bonded to three methyls was used. |
+
+---
+**Applied conditions (recorded by the harness, not written by the model)**
+_Call 2 of 2 retrieval calls in this turn; the results shown above come from this one._
+- SMARTS [CH3][C&D4]([CH3])[CH3]
+
+These are the conditions the executed query actually carried. Anything the answer above claims beyond this list was not applied.
+
+_The model's own note when it made this call:_ The `build_substructure_query` tool provided a validated SMARTS pattern `[CH3][C&D4]([CH3])[CH3]` for a tert-butyl group. This pattern requires a quaternary carbon (4 non-hydrogen neighbors) bonded to at least three methyl groups, which correctly identifies a tert-butyl group attached to another atom. I will now use this SMARTS in `search_molecules` to find substances containing this group.

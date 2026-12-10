@@ -1,0 +1,110 @@
+{
+ "id": 23,
+ "group": "B",
+ "category": "B9_PathTopology",
+ "question": "Find substances that contain both a ketone and an amine; with four or more atoms (only C or O allowed) strictly between the two groups along the shortest path.",
+ "seq": 13,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 29.89,
+ "answer": "Found 31 substances in total, and summarizing 20 of them:\n\n| ID | Ketone Count | Amine Count | Atoms Between (C, O) |\n| :--- | :---: | :---: | :---: |\n| 2738386 | 1 | 1 | 5 |\n| 6040204 | 1 | 1 | 6 |\n| 8165555 | 1 | 3 | 5 |\n| 9035153 | 1 | 1 | 4 |\n| 11166627 | 1 | 3 | 4 |\n| 11315718 | 1 | 1 | 8 |\n| 11835940 | 1 | 1 | 4 |\n| 11907279 | 1 | 2 | 8 |\n| 13839520 | 1 | 2 | 4 |\n| 19978473 | 1 | 2 | 6 |\n| 20169482 | 1 | 2 | 4 |\n| 20997760 | 1 | 1 | 9 |\n| 26033023 | 1 | 1 | 4 |\n| 27395372 | 1 | 2 | 6 |\n| 28742930 | 1 | 2 | 4 |\n| 29828958 | 2 | 2 | 6 |\n| 31435409 | 1 | 1 | 4 |\n| 32457378 | 1 | 1 | 8 |\n| 34069598 | 2 | 1 | 10 |\n| 36640575 | 2 | 1 | 8 |\n\nThe search was performed using a path filter to ensure that the shortest path between a ketone and an amine group contains at least 4 atoms, restricted to carbon (C) and oxygen (O). All property values provided are AI-predicted.\n\n**Conditions**\n| label | requested condition | applied condition | basis |\n| :--- | :--- | :--- | :--- |\n| (as stated) | contain a ketone | group: ketone | - |\n| (as stated) | contain an amine | group: amine | - |\n| (as stated) | 4+ atoms (C or O) between groups | path_filters: ketone to amine, op: ge, value: 4, elements: [C, O] | - |",
+ "reasoning": "",
+ "returned_ids": [
+  2738386,
+  6040204,
+  8165555,
+  9035153,
+  11166627,
+  11315718,
+  11835940,
+  11907279,
+  13839520,
+  19978473,
+  20169482,
+  20997760,
+  26033023,
+  27395372,
+  28742930,
+  29828958,
+  31435409,
+  32457378,
+  34069598,
+  36640575,
+  39337615,
+  40632907,
+  43935945,
+  47592290,
+  48125175,
+  64580902,
+  65934687,
+  66001104,
+  104112191,
+  112578789,
+  112846055
+ ],
+ "n_returned": 31,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "tool_name": "search_molecules",
+  "tool_input": {
+   "path_filters": [
+    {
+     "elements": [
+      "C",
+      "O"
+     ],
+     "group_a": "ketone",
+     "group_b": "amine",
+     "op": "ge",
+     "value": 4
+    }
+   ],
+   "structure_filters": [
+    {
+     "group": "ketone"
+    },
+    {
+     "group": "amine"
+    }
+   ]
+  },
+  "sql": "SELECT m.id, m.smiles\nFROM molecules m\nWHERE m.mol @> %s::qmol AND m.mol @> %s::qmol AND m.mol @> %s::qmol AND m.mol @> %s::qmol\nORDER BY m.id\nLIMIT 100000",
+  "system": "ref-toolcallgen-multi",
+  "prompt_sha256": "2e465366f7da30a9",
+  "src_sha256": "cf8b6120b275",
+  "trace": [
+   {
+    "turn": 1,
+    "tool": "search_molecules",
+    "input": {
+     "path_filters": [
+      {
+       "elements": [
+        "C",
+        "O"
+       ],
+       "group_a": "ketone",
+       "group_b": "amine",
+       "op": "ge",
+       "value": 4
+      }
+     ],
+     "structure_filters": [
+      {
+       "group": "ketone"
+      },
+      {
+       "group": "amine"
+      }
+     ]
+    }
+   }
+  ],
+  "turns": 2,
+  "calls": [
+   "search_molecules"
+  ],
+  "total_found": 31
+ }
+}

@@ -1,0 +1,1 @@
+I am looking for pure-fluid candidates for low-GWP refrigerants. Please find molecules with 18 or fewer atoms, composed only of the elements carbon, hydrogen, fluorine, chlorine, bromine, oxygen, nitrogen and sulfur, whose critical temperature is above 320 K and below 420 K. A 100-year global warming potential below 1000 would be desirable.

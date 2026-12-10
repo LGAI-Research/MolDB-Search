@@ -1,0 +1,25 @@
+{
+ "id": 32,
+ "group": "C",
+ "category": "C1_CasLookup",
+ "question": "Find the substance registered under CAS number 71-43-2.",
+ "seq": 16,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 1.1,
+ "answer": "SELECT m.id, m.smiles FROM molecules m WHERE m.cas_id = '71-43-2'",
+ "reasoning": "",
+ "returned_ids": [
+  38898507
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles FROM molecules m WHERE m.cas_id = '71-43-2'",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "1c19f1f739763627",
+  "src_sha256": "e74f64a33946"
+ }
+}

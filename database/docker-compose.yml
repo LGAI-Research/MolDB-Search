@@ -1,0 +1,28 @@
+# Local PostgreSQL with the RDKit cartridge, for the stub shipped with this release.
+# The image is pinned by digest: structure normalisation and fingerprints follow the
+# cartridge version.
+#
+#   docker compose up -d toydb_stub       start it, on localhost:55433
+#   docker compose stop toydb_stub        stop it; its data is kept
+#
+# ./build.sh loads the data; start the container first or let build.sh do it.
+services:
+  toydb_stub:
+    image: mcs07/postgres-rdkit@sha256:428aeac39abc93fd94936997f77ebdfb555312ffc448ab3ae5f4ffc3d5645a77
+    container_name: benchmark_toydb_stub
+    environment:
+      POSTGRES_USER: benchmark
+      POSTGRES_PASSWORD: benchmark
+      POSTGRES_DB: moldb
+    ports:
+      - "55433:5432"
+    volumes:
+      - toydb_data_stub:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U benchmark -d moldb"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  toydb_data_stub:

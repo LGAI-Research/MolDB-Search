@@ -1,0 +1,38 @@
+{
+  "model": "google/gemma-4-31B-it",
+  "backend": "api",
+  "seed": 42,
+  "query_lang": "en",
+  "max_results": 1000000,
+  "max_steps": 12,
+  "max_corrections": 5,
+  "max_smiles_rows": 20,
+  "max_model_len": 65536,
+  "elapsed_sec": 195.62,
+  "n_steps": 5,
+  "n_tool_calls": 3,
+  "answer_chars": 5626,
+  "answer_valid": true,
+  "system_prompt": {
+    "sha256": "b00b85282a84d26b1b02ddcb1fb3d87af9a329b1a45b0ed2d28ae57671d82310",
+    "chars": 92312
+  },
+  "finished": "2026-11-15T13:15:31",
+  "agent_settings": "the release defaults, with two conditions stated for the experiment: seed=42 and max_results=1,000,000 (the latter is the harness's row-retention ceiling and is not visible to the model)",
+  "protocol": "one turn: the request as written, no follow-up",
+  "turns": 1,
+  "database": {
+    "engine": "17.5 (Debian 17.5-1)",
+    "rdkit_cartridge": "4.7.0",
+    "note": "The case studies were run against the full annotated database of about 110 million molecules, which belongs to the organisation that produced this work and is not part of this release. Only what identifies the engine is recorded here."
+  },
+  "agent_code_sha256": "15c7bb83781dd44b4bbfdbb907935fef7289f327494cb4d57e0719951c5be3fa",
+  "elapsed_sec_turn1": 195.62,
+  "recovery": {
+    "reference_set": 11,
+    "ceiling_set": 11,
+    "recovered_turn1": 11,
+    "within_ceiling_turn1": 11,
+    "molecules_returned_turn1": 62435
+  }
+}

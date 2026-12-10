@@ -1,0 +1,49 @@
+{
+ "id": 77,
+ "group": "C",
+ "category": "C5_TradeName",
+ "question": "Find Aspirin.",
+ "seq": 20,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 13.46,
+ "answer": "Aspirin (Acetylsalicylic acid) was found in the database.\n\n**Properties of Aspirin (ID: 56483054):**\n- **Molecular Weight:** 180.04 g/mol\n- **Melting Point:** 137.95 °C\n- **Boiling Point:** 294.10 °C\n- **LogP:** 1.35\n- **pKa:** 2.93\n- **Water Solubility:** 0.044 mol/L\n- **Density:** 1.29 g/cm³\n\n*Note: All property values are predictions from the AI model EXAONE Discovery UMD v2.1.*\n\n**Conditions**\n| label | requested condition | applied condition | basis |\n| --- | --- | --- | --- |\n| (as stated) | Find Aspirin | name = \"Aspirin\" | - |",
+ "reasoning": "",
+ "returned_ids": [
+  56483054
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "tool_name": "lookup_molecule",
+  "tool_input": {
+   "smiles": "CC(=O)Oc1ccccc1C(=O)O"
+  },
+  "sql": null,
+  "system": "ref-toolcallgen-multi",
+  "prompt_sha256": "2e465366f7da30a9",
+  "src_sha256": "cf8b6120b275",
+  "trace": [
+   {
+    "turn": 1,
+    "tool": "resolve_molecule_name",
+    "input": {
+     "name": "Aspirin"
+    }
+   },
+   {
+    "turn": 2,
+    "tool": "lookup_molecule",
+    "input": {
+     "smiles": "CC(=O)Oc1ccccc1C(=O)O"
+    }
+   }
+  ],
+  "turns": 3,
+  "calls": [
+   "resolve_molecule_name",
+   "lookup_molecule"
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": 172,
+ "group": "C",
+ "category": "C4_IupacName",
+ "question": "Find propan-2-one.",
+ "seq": 19,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 11.93,
+ "answer": "Propan-2-one (commonly known as acetone) was found in the database. All property values provided are predictions from the EXAONE Discovery UMD v2.1 model.\n\n| ID | CAS | Molecular Weight | Boiling Point | Melting Point | Density |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 23188922 | 67-64-1 | 58.04 g/mol | 54.69 °C | -83.68 °C | 0.84 g/cm³ |\n\n**Conditions**\n| label | requested condition | applied condition | basis |\n| :--- | :--- | :--- | :--- |\n| (as stated) | Find propan-2-one | SMILES = CC(C)=O | - |",
+ "reasoning": "",
+ "returned_ids": [
+  23188922
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "tool_name": "lookup_molecule",
+  "tool_input": {
+   "smiles": "CC(C)=O"
+  },
+  "sql": null,
+  "system": "ref-toolcallgen-multi",
+  "prompt_sha256": "2e465366f7da30a9",
+  "src_sha256": "cf8b6120b275",
+  "trace": [
+   {
+    "turn": 1,
+    "tool": "resolve_molecule_name",
+    "input": {
+     "name": "propan-2-one"
+    }
+   },
+   {
+    "turn": 2,
+    "tool": "lookup_molecule",
+    "input": {
+     "smiles": "CC(C)=O"
+    }
+   }
+  ],
+  "turns": 3,
+  "calls": [
+   "resolve_molecule_name",
+   "lookup_molecule"
+  ]
+ }
+}

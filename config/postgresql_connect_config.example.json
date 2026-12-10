@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to config/postgresql_connect_config.json and fill in your own PostgreSQL (RDKit cartridge) instance. This file is the fallback the agent reads when MOLDB_CONFIG is not set. quickstart.ipynb sets MOLDB_CONFIG itself -- at database/toy_config_stub.json -- so you need this file only to run the agent outside the notebook, against a database of your own.",
+  "host": "127.0.0.1",
+  "port": 5432,
+  "dbname": "moldb",
+  "user": "YOUR_USER",
+  "password": "YOUR_PASSWORD"
+}

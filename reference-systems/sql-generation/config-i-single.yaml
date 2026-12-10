@@ -1,0 +1,19 @@
+# Configuration (i) -- the LLM writes SQL directly, in a single action.
+#
+# The schema prompt is not set here: `refsqlmulti/schema.py` generates it from the agent's
+# own property and functional-group catalogues.
+
+model:
+  model_id: google/gemma-4-31B-it
+  backend: api                      # reuse an already-running vLLM server
+  api_base: http://127.0.0.1:8000/v1
+  api_key: null
+  revision: null
+  offline: true
+  quantize: null
+  cuda_devices: [0, 1, 2, 3]
+
+run:
+  max_new_tokens: 2048
+  # Execution limit for one generated statement.
+  timeout_ms: 60000

@@ -1,0 +1,43 @@
+# Configuration (iv) -- the proposed agent: the tools of configuration (iii) inside a
+# correction loop. A result is classified before the model sees it, and a failed or
+# incomplete call is sent back with a directive instead of being accepted as an answer.
+#
+# The prompt is not set here: the agent builds it from its own tool specs. There is no
+# `agent_dir` key -- the adapter beside this file drives the agent package beside this
+# file. The harness does not read any key here: it parses this file, hands the result to
+# the adapter and records it in the run's run_config.json.
+
+model:
+  model_id: google/gemma-4-31B-it
+  backend: api                      # reuse an already-running vLLM server
+  api_base: http://127.0.0.1:8000/v1
+  api_key: null
+  # The four keys below apply to `backend: local`, where this process loads the weights
+  # itself. With `backend: api` they are ignored.
+  revision: null                    # null = whatever snapshot the local cache resolves to
+  offline: true                     # use only the local HuggingFace cache
+  quantize: null                    # null = full precision
+  # GPUs the agent may use, as physical device numbers. The adapter splits the list evenly
+  # across harness workers: with [0,1,2,3] and concurrency 2, worker 0 loads on [0,1] and
+  # worker 1 on [2,3].
+  cuda_devices: [0, 1, 2, 3]
+  # How many of those GPUs one model replica needs. The adapter does not read this: the
+  # worker count is settled before any adapter code runs.
+  gpus_per_replica: 2
+
+chat:
+  # A harness setting, not a model setting: it is injected into every tool whose function
+  # declares a `seed` parameter. It fixes the row order the search tools return, and is
+  # sent as the sampling seed of the two calls that go to the auxiliary model --
+  # `derive_property_condition` and `build_substructure_query` in "describe" mode. The
+  # agent loop's own LLM calls never carry it.
+  seed: 42
+  # Maximum number of agent steps (tool-call round trips) per question.
+  max_steps: 12
+  # How many times one question may be sent back to the model with a correction directive.
+  max_corrections: 5
+  max_new_tokens: 2048
+  temperature: 0.0
+  # Plan-then-act: the first turn is a plan in plain text and makes no tool call, after
+  # which the usual step loop runs. false = plain ReAct from the first turn.
+  cot: true

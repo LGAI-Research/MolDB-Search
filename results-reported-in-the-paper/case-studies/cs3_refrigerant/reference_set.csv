@@ -1,0 +1,15 @@
+name,smiles,in_ceiling_set,recovered
+R-1270,CC=C,yes,yes
+R-290,CCC,yes,yes
+R-C270,C1CC1,yes,yes
+R-600a,CC(C)C,yes,yes
+R-32,C(F)F,yes,yes
+R-161,CCF,yes,yes
+R-152a,CC(F)F,no,no
+R-134,C(C(F)F)(F)F,no,no
+R-1234yf,C=C(C(F)(F)F)F,no,no
+R-1243zf,C=CC(F)(F)F,no,no
+R-1234ze(E),C(=C/F)\C(F)(F)F,no,no
+R-E143a,COC(F)(F)F,no,no
+R-E170,COC,yes,yes
+R-717,N,yes,yes

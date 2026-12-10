@@ -1,0 +1,9 @@
+Turn 1 -- the request as written
+================================
+
+We are looking for aqueous amine absorbents for post-combustion CO2 capture. Find alkanolamines carrying a hydroxyl group two or three carbons from the nitrogen, with a pKa between 7.5 and 10.5, a low vapour pressure at ambient temperature, and a water solubility of at least 1 mol/L. Fast absorption, low regeneration energy and stability against oxidative and thermal degradation would be desirable.
+
+Turn 2 -- the user's follow-up
+==============================
+
+The path condition you applied does not match what I asked for: you required between 1 and 2 carbon atoms between the amine and the hydroxyl group, but I asked for a hydroxyl group two or three carbons from the nitrogen. Please apply that condition correctly and search again.

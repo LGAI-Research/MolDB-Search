@@ -1,0 +1,41 @@
+{
+ "id": 36,
+ "group": "C",
+ "category": "C3_InChIKeyLookup",
+ "question": "Find the substance with InChIKey VYFYYTLLBUKUHU-UHFFFAOYSA-N.",
+ "seq": 18,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 16.6,
+ "answer": "指定されたInChIKey（VYFYYTLLBUKUHU-UHFFFAOYSA-N）を持つ物質が見つかりました。\n\nこの物質（ID: 11539142）は、CAS番号 51-61-6 で知られる**ドーパミン**（Dopamine）です。\n\n以下に、データベースに登録されている主な予測物性をまとめます（すべての値はAIモデル EXAONE Discovery UMD v2.1 による予測値です）。\n\n| 物性 | 予測値 | 単位 |\n| :--- | :--- | :--- |\n| 分子量 (mw) | 153.08 | g/mol |\n| 沸点 (bp) | 276.92 | °C |\n| 融点 (mp) | 143.27 | °C |\n| 密度 (ds) | 1.22 | g/cm³ |\n| 水溶解度 (ws) | 0.46 | mol/L |\n| LogP (lp) | -0.35 | - |\n| 極性表面積 (psa) | 70.93 | Å² |\n| pKa | 8.09 | - |\n\n**Conditions**\n| label | requested condition | applied condition | basis |\n| :--- | :--- | :--- | :--- |\n| (as stated) | InChIKey VYFYYTLLBUKUHU-UHFFFAOYSA-N | InChIKey VYFYYTLLBUKUHU-UHFFFAOYSA-N | - |",
+ "reasoning": "",
+ "returned_ids": [
+  11539142
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "tool_name": "lookup_molecule",
+  "tool_input": {
+   "inchikey": "VYFYYTLLBUKUHU-UHFFFAOYSA-N"
+  },
+  "sql": null,
+  "system": "ref-toolcallgen-multi",
+  "prompt_sha256": "2e465366f7da30a9",
+  "src_sha256": "cf8b6120b275",
+  "trace": [
+   {
+    "turn": 1,
+    "tool": "lookup_molecule",
+    "input": {
+     "inchikey": "VYFYYTLLBUKUHU-UHFFFAOYSA-N"
+    }
+   }
+  ],
+  "turns": 2,
+  "calls": [
+   "lookup_molecule"
+  ]
+ }
+}

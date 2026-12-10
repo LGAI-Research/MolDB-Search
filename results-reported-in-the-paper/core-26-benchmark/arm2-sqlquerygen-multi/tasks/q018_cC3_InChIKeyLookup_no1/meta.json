@@ -1,0 +1,29 @@
+{
+ "id": 36,
+ "group": "C",
+ "category": "C3_InChIKeyLookup",
+ "question": "Find the substance with InChIKey VYFYYTLLBUKUHU-UHFFFAOYSA-N.",
+ "seq": 18,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 4.26,
+ "answer": "The substance with InChIKey VYFYYTLLBUKUHU-UHFFFAOYSA-N is dopamine (SMILES: NCCc1ccc(O)c(O)c1).",
+ "reasoning": "",
+ "returned_ids": [
+  11539142
+ ],
+ "n_returned": 1,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "sql": "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.inchikey = 'VYFYYTLLBUKUHU-UHFFFAOYSA-N'",
+  "rowcount": 1,
+  "system": "ref-sqlquerygen-multi",
+  "prompt_sha256": "34168edac3181fc0",
+  "src_sha256": "e74f64a33946",
+  "turns": 2,
+  "queries": [
+   "SELECT m.id, m.smiles, d.* FROM molecules m JOIN molecule_properties_dense d ON m.id = d.molecule_id WHERE m.inchikey = 'VYFYYTLLBUKUHU-UHFFFAOYSA-N'"
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "id": 38,
+ "group": "A",
+ "category": "A4_Ranking",
+ "question": "Find the 20 substances with the highest dipole moment among those with a boiling point of 200 oC or less.",
+ "seq": 4,
+ "status": "ok",
+ "error": "",
+ "elapsed_sec": 33.43,
+ "answer": "沸点200 °C以下の物質の中で、双極子モーメントが高い上位20件の結果をまとめました。\n\nなお、本データベースの数値はすべてAIモデル（EXAONE Discovery UMD v2.1）による予測値であり、実測値ではないことにご注意ください。また、検索結果は一部のプレビューであり、条件に合致する物質は他にも多数存在します。\n\n| ID | 沸点 (°C) | 双極子モーメント (Debye) |\n| :--- | :---: | :---: |\n| 21667171 | -3.81 | 6.59 |\n| 2277472 | 188.87 | 5.82 |\n| 98910768 | 169.72 | 5.52 |\n| 858633 | 181.33 | 5.51 |\n| 89104143 | 188.59 | 4.97 |\n| 92203707 | 191.07 | 4.92 |\n| 95352090 | 133.37 | 4.85 |\n| 17040686 | 169.40 | 4.82 |\n| 125545354 | 173.99 | 4.64 |\n| 107370211 | 142.20 | 4.54 |\n| 3215107 | 173.52 | 4.50 |\n| 36685440 | 130.55 | 4.38 |\n| 96091388 | 176.72 | 4.38 |\n| 41802137 | 165.06 | 4.34 |\n| 1483393 | 100.64 | 4.32 |\n| 75730582 | 192.96 | 4.26 |\n| 23212327 | 198.51 | 4.24 |\n| 112994357 | 189.58 | 4.21 |\n| 11321356 | 192.00 | 4.20 |\n| 34229096 | 192.02 | 4.20 |\n\n### Conditions\n| label | requested condition | applied condition | basis |\n| :--- | :--- | :--- | :--- |\n| (as stated) | boiling point of 200 oC or less | bp <= 200 °C | - |\n| (as stated) | highest dipole moment | sort by dm desc | - |",
+ "reasoning": "",
+ "returned_ids": [
+  21667171,
+  2277472,
+  98910768,
+  858633,
+  89104143,
+  92203707,
+  95352090,
+  17040686,
+  125545354,
+  107370211,
+  3215107,
+  36685440,
+  96091388,
+  41802137,
+  1483393,
+  75730582,
+  23212327,
+  112994357,
+  11321356,
+  34229096
+ ],
+ "n_returned": 20,
+ "artifacts": [],
+ "agent_extra": {
+  "outcome": "executed",
+  "tool_name": "search_molecules",
+  "tool_input": {
+   "property_filters": [
+    {
+     "property": "bp",
+     "op": "le",
+     "value": 200,
+     "unit": "°C"
+    }
+   ],
+   "sort": {
+    "property": "dm",
+    "direction": "desc"
+   },
+   "limit": 20
+  },
+  "sql": "SELECT m.id, m.smiles, d.\"bp\" AS bp, d.\"bp_std\" AS bp_std, d.\"dm\" AS dm, d.\"dm_std\" AS dm_std\nFROM molecule_properties_dense d JOIN molecules m ON m.id = d.molecule_id\nWHERE d.\"bp\" <= %s AND d.\"dm\" IS NOT NULL\nORDER BY d.\"dm\" DESC, m.id\nLIMIT 21",
+  "system": "ref-toolcallgen-multi",
+  "prompt_sha256": "2e465366f7da30a9",
+  "src_sha256": "cf8b6120b275",
+  "trace": [
+   {
+    "turn": 1,
+    "tool": "search_molecules",
+    "input": {
+     "property_filters": [
+      {
+       "property": "bp",
+       "op": "le",
+       "value": 200,
+       "unit": "°C"
+      }
+     ],
+     "sort": {
+      "property": "dm",
+      "direction": "desc"
+     },
+     "limit": 20
+    }
+   }
+  ],
+  "turns": 2,
+  "calls": [
+   "search_molecules"
+  ],
+  "total_found": 20
+ }
+}
