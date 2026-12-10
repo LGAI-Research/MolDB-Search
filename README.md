@@ -99,18 +99,23 @@ figures.
 These are not scored against an answer key. What is recorded instead is how each requirement of
 the request was handled and which reference compounds came back.
 
-| case | turns | reference recovery | within ceiling | molecules returned | session |
-|---|---:|---:|---:|---:|---:|
-| 1. Aqueous amine absorbents for CO2 capture | 2 | 14/17 | 14/15 | 43,960 | 167.7 s |
+| case | turn | reference recovery | within ceiling | molecules returned | session |
+|---|---|---:|---:|---:|---:|
+| 1. Aqueous amine absorbents for CO2 capture | 1 *(reported)* | 14/17 | 14/15 | 43,960 | 167.7 s |
+| | 2 *(after the correction)* | 15/17 | 15/15 | 44,026 | 298.5 s |
 | 2. Phase change materials for solar hot-water storage | 1 | 11/11 | 11/11 | 62,435 | 195.6 s |
 | 3. Low-GWP refrigerant candidates | 1 | 8/14 | 8/8 | 233 | 97.0 s |
-| 4. Diesel blendstocks | 2 | 14/18 | 14/16 | 234,649 | 211.4 s |
+| 4. Diesel blendstocks | 1 *(reported)* | 14/18 | 14/16 | 234,649 | 211.4 s |
+| | 2 *(after the correction)* | 16/18 | 16/16 | 317,839 | 318.4 s |
 
-The figures are for turn 1, as in the paper. **Reference recovery** counts the whole reference
-set; **within ceiling** counts only those reference compounds that meet the quantified conditions
-by their stored values, which is the most any correct search could return. Per-compound detail is
-in each case's `reference_set.csv`, and the table above is
-[`case-studies/SUMMARY.md`](results-reported-in-the-paper/case-studies/SUMMARY.md).
+**The paper reports the turn-1 rows.** A turn-2 row is the state after the user's correction, not
+that turn on its own, and its session time is cumulative over both turns. **Reference recovery**
+counts the whole reference set; **within ceiling** counts only those reference compounds that meet
+the quantified conditions by their stored values, which is the most any correct search could
+return -- the ceiling itself can move between turns, because the correction changes which
+conditions apply. Per-compound detail is in each case's `reference_set.csv`, and
+[`case-studies/SUMMARY.md`](results-reported-in-the-paper/case-studies/SUMMARY.md) carries the
+turn-1 table with each folder named.
 
 They were run against the full database of about 110 million molecules, which is not part
 of this package.
