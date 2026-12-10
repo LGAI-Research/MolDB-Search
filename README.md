@@ -1,7 +1,7 @@
 # Natural-language search over a molecular database
 
-Code and run records for the paper **"Natural-language screening of hundred-million-molecule
-libraries across materials applications in minutes."** The paper is under review; the citation,
+Code and run records for the paper **"Natural-language screening of a hundred-million-molecule
+library across materials applications in minutes."** The paper is under review; the citation,
 the DOI and a link to it will be added here once it is published.
 
 It contains the agent described in that paper, the three configurations it is compared against,
